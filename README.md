@@ -2,9 +2,9 @@
 
 A complete city minigame for Unity: pick a mission on the map, walk into buildings, talk to people, take a car from the street and drive. Two towns, 13 missions, and every mission can be changed in the Inspector, without code.
 
-[![Driving in Port Mercer, a taxi ride, and a night race in Neon Bay](Docs/gameplay.webp)](Docs/gameplay.mp4)
+![Driving in Port Mercer, a taxi ride, and a night race in Neon Bay](Docs/gameplay.webp)
 
-**[Watch the gameplay video with sound](Docs/gameplay.mp4)** (1 minute)
+**[Download the gameplay video with sound](Docs/gameplay.mp4?raw=true)** (1 minute, 10 MB)
 
 ## Port Mercer, by day
 

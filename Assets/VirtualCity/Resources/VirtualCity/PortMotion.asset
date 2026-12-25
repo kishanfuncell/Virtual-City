@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18aa830bee3bcfdfafb655c2cbde0c60, type: 3}
+  m_Name: PortMotion
+  m_EditorClassIdentifier: VirtualCity::VirtualCity.PortMotion
+  run: {fileID: 7400000, guid: 001bf0e2aa016c1d3ddf9f5c9f38c350, type: 2}
+  talk: {fileID: 7400000, guid: 8b7490acc93c48125efb95cc73fed76c, type: 2}
+  talkF: {fileID: 7400000, guid: ea980206f5dfad5ca4ee8ecae50fcb8d, type: 2}
+  cheer: {fileID: 7400000, guid: d78bdee4c6002981161c531c3b3ee50c, type: 2}
+  carExit: {fileID: 7400000, guid: 67de57bf31cce62a595202d73a735492, type: 2}
+  sit: {fileID: 7400000, guid: 787cf707bde9db6c931926ff69c14baa, type: 2}
+  sitF: {fileID: 7400000, guid: 16fda351caf216a52728abf21b8157d5, type: 2}

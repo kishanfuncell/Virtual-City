@@ -1,0 +1,123 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbb675bff0328edb74e5d73d441bd0ca, type: 3}
+  m_Name: Press Night
+  m_EditorClassIdentifier: VirtualCity::VirtualCity.Mission
+  title: Press Night
+  brief: Take a van and put up Sofia's posters before dark.
+  host: 5
+  reward: 35
+  difficulty: 3
+  poster: {fileID: 2800000, guid: 669e0bfa491488acb1a43a186c41260e, type: 3}
+  spotOnMap: {x: 0, y: 0}
+  steps:
+  - kind: 0
+    goal: Go into the Print Works and see Sofia
+    place: 5
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk:
+    - text: The ink is still wet on two hundred posters.
+      voice: {fileID: 8300000, guid: 302a2f5015b18db943a3bec9147f8fae, type: 3}
+      who: 0
+    - text: My driver quit this morning. These have to be up before dark.
+      voice: {fileID: 8300000, guid: bcb050cfdb20b99a6d973d6f89e8d394, type: 3}
+      who: 2
+    - text: Where do they go?
+      voice: {fileID: 8300000, guid: d5a0a0350429a168893785393ac37842, type: 3}
+      who: 1
+    - text: Four places. Take a van, they won't fit in anything else.
+      voice: {fileID: 8300000, guid: 54949e8bff197d8d8950994cef7da51e, type: 3}
+      who: 2
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 1
+    goal: Find a delivery van and take it
+    place: 0
+    car: 7
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk: []
+    call:
+      text: White, with Port Mercer on the side. There are always two in town.
+      voice: {fileID: 8300000, guid: cdc7095596af516354c541102325bf0c, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 5
+    goal: Stop at each address with the posters
+    place: 0
+    car: -1
+    points:
+    - {x: 16.55, y: -60}
+    - {x: 67.45, y: -28}
+    - {x: 30, y: 67.45}
+    - {x: -67.45, y: 28}
+    time: 210
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk: []
+    call:
+      text: The pier first. Everybody walks past the pier.
+      voice: {fileID: 8300000, guid: a026af7ee532e630e1f559208de27a7e, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: All posters are up
+    failNote: 
+  - kind: 0
+    goal: Tell Sofia the posters are up
+    place: 5
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk:
+    - text: By evening, the whole town wears Sofia's colours.
+      voice: {fileID: 8300000, guid: 0d445af85bfb81a875117c6d2310dc28, type: 3}
+      who: 0
+    - text: I walked home and saw my work on every corner.
+      voice: {fileID: 8300000, guid: f82c62fdf81c4d1cbacfd342fec9cd88, type: 3}
+      who: 2
+    - text: The pier looks good in red.
+      voice: {fileID: 8300000, guid: f4862e1fd3a3093d23747acd0f58cdcd, type: 3}
+      who: 1
+    - text: Keep one. It's signed.
+      voice: {fileID: 8300000, guid: 0b0ec28bb035b89094a010ea0cf82e14, type: 3}
+      who: 2
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  saveName: d18d12634ce8e4d51b1a071a9e31384b

@@ -1,0 +1,123 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbb675bff0328edb74e5d73d441bd0ca, type: 3}
+  m_Name: Borrowed Time
+  m_EditorClassIdentifier: VirtualCity::VirtualCity.Mission
+  title: Borrowed Time
+  brief: Vik wants a Mercer GT in his garage, and the owner is still in it.
+  host: 3
+  reward: 25
+  difficulty: 2
+  poster: {fileID: 2800000, guid: 397947f3fa58b07bbc57ce53fe448b30, type: 3}
+  spotOnMap: {x: 0, y: 0}
+  steps:
+  - kind: 0
+    goal: Go into Motor Works and see Vik
+    place: 3
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk:
+    - text: A clean space is marked on the garage floor. There is no car in it.
+      voice: {fileID: 8300000, guid: 6f299a76fcac1bf547027f2206939f92, type: 3}
+      who: 0
+    - text: A Mercer GT is driving around with my engine. The owner never paid.
+      voice: {fileID: 8300000, guid: bc5dc0fbaa61a55cd23f819e485d5706, type: 3}
+      who: 2
+    - text: So you want it back.
+      voice: {fileID: 8300000, guid: 43ac2fbb0680a934f370175afa687e14, type: 3}
+      who: 1
+    - text: In here, in one piece. You know how to ask nicely.
+      voice: {fileID: 8300000, guid: 29af30b0876a89c0596d2e3b5fbbcf92, type: 3}
+      who: 2
+    - text: I never ask.
+      voice: {fileID: 8300000, guid: bee1c7e10a319d876bdbcf1305f30160, type: 3}
+      who: 1
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 1
+    goal: Find the Mercer GT and take it
+    place: 0
+    car: 8
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk: []
+    call:
+      text: Blue paint, low roof. You'll hear it before you see it.
+      voice: {fileID: 8300000, guid: 698256c9f18d3123302b198fcea5744c, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 2
+    goal: Bring the GT to Motor Works
+    place: 0
+    car: -1
+    points:
+    - {x: 0, y: 11.45}
+    time: 130
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk: []
+    call:
+      text: Go easy on the gearbox! I built that too.
+      voice: {fileID: 8300000, guid: 7b2e79ffad75b86f98fb73d6d0eef54b, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 0
+    goal: See Vik inside
+    place: 3
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk:
+    - text: Vik opens the hood and listens before he looks.
+      voice: {fileID: 8300000, guid: e09d7e7d5e1974f05b9034eb42158502, type: 3}
+      who: 0
+    - text: Hear that? That's my work.
+      voice: {fileID: 8300000, guid: 3ea75715bddceb305a120cac3636f29a, type: 3}
+      who: 2
+    - text: And the owner?
+      voice: {fileID: 8300000, guid: f10eed7c19fcfaacc7867dacb91fe476, type: 3}
+      who: 1
+    - text: He can walk. It's good for the heart.
+      voice: {fileID: 8300000, guid: 6f061d12eb4725762f042e8f0d9a1b9d, type: 3}
+      who: 2
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  saveName: 9dcd7a1ccde8940828b03d6bfeef3d1c

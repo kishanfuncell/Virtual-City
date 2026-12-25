@@ -1,0 +1,131 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbb675bff0328edb74e5d73d441bd0ca, type: 3}
+  m_Name: Soundcheck
+  m_EditorClassIdentifier: VirtualCity::VirtualCity.Mission
+  title: Soundcheck
+  brief: Find a car, fetch the drum kit and save Cookie's show.
+  host: 0
+  reward: 15
+  difficulty: 1
+  poster: {fileID: 2800000, guid: b1d3e0e0aeb5c8163eeaa2776f202643, type: 3}
+  spotOnMap: {x: 0, y: 0}
+  steps:
+  - kind: 0
+    goal: Go into the Knox Club and see Cookie
+    place: 0
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk:
+    - text: Knox is full, but the stage is empty. Cookie checks his phone again.
+      voice: {fileID: 8300000, guid: 0b67c9180dcc04636b5d8ba07db040e9, type: 3}
+      who: 0
+    - text: Jack! The van with our drum kit broke down. The show starts in minutes.
+      voice: {fileID: 8300000, guid: 89da79c68dae127ca26b964bad6448a8, type: 3}
+      who: 2
+    - text: Where is it now?
+      voice: {fileID: 8300000, guid: 206a8cfdda4bc573ef5cfd52978b9e26, type: 3}
+      who: 1
+    - text: Motor Works. Vik has the drums on his bench. You'll need wheels.
+      voice: {fileID: 8300000, guid: f6c22e8b932cd5e3b3e4444c3b7a14c0, type: 3}
+      who: 2
+    - text: I'll find some.
+      voice: {fileID: 8300000, guid: 3a1393dce4601bcbaf3da88afea47cc6, type: 3}
+      who: 1
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 1
+    goal: Take a car from the street
+    place: 0
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk: []
+    call:
+      text: Any car will do. Just don't tell me whose it was.
+      voice: {fileID: 8300000, guid: 0082976906359d389002896f84dba1ae, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 0
+    goal: Drive to Motor Works and see Vik
+    place: 3
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk:
+    - text: The drums sit between two engines. Vik wipes his hands and looks up.
+      voice: {fileID: 8300000, guid: b967d280909d7f6d2e979264352cfb30, type: 3}
+      who: 0
+    - text: Took you long enough. Snare, kick, cymbals. All here.
+      voice: {fileID: 8300000, guid: e2ead32095769a1645fda23259a84852, type: 3}
+      who: 2
+    - text: What do I owe you?
+      voice: {fileID: 8300000, guid: b94ddbcc60b34a2b5c5fe9f6612b4df3, type: 3}
+      who: 1
+    - text: A seat in the front row. Now go, the crowd is getting loud.
+      voice: {fileID: 8300000, guid: b5f37f03d87c914ba4656c92e203c720, type: 3}
+      who: 2
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 0
+    goal: Bring the drums to Knox before the show
+    place: 0
+    car: -1
+    points: []
+    time: 110
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk:
+    - text: The first kick drum shakes the glasses on the bar.
+      voice: {fileID: 8300000, guid: 798a787f8eb26823a10e1b672e7decd3, type: 3}
+      who: 0
+    - text: That's the sound! You saved the night.
+      voice: {fileID: 8300000, guid: 4131b54e076a8fdc38a70a9a9c15a9e5, type: 3}
+      who: 2
+    - text: Save me a table next time.
+      voice: {fileID: 8300000, guid: 19243860a8ac185da674ef22f3d7bc6f, type: 3}
+      who: 1
+    call:
+      text: They're stamping their feet, Jack. Hurry!
+      voice: {fileID: 8300000, guid: 31b63893afd4d1928da5d53721d5bb37, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: The show started without you.
+  saveName: 134c90ace2d6c409fa6ad540b20b11e5

@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbb675bff0328edb74e5d73d441bd0ca, type: 3}
+  m_Name: Night Shift
+  m_EditorClassIdentifier: VirtualCity::VirtualCity.Mission
+  title: Night Shift
+  brief: Santos has a bet on tonight's race, and nobody to drive the car.
+  host: 5
+  reward: 40
+  difficulty: 3
+  poster: {fileID: 2800000, guid: 5c56aff73a0823dc6b1fa1fccb0ebac1, type: 3}
+  spotOnMap: {x: 0, y: 0}
+  steps:
+  - kind: 0
+    goal: Go into Bay Motors and see Santos
+    place: 5
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk:
+    - text: Engines cool down one by one. Santos counts the minutes.
+      voice: {fileID: 8300000, guid: 24ba932857a9126f8b74c808dd87d6f0, type: 3}
+      who: 0
+    - text: Nine lights, one lap of the Bay. My driver is afraid of the dark.
+      voice: {fileID: 8300000, guid: fb44a3a7ac2e9dafe7fb650bdd1bfa01, type: 3}
+      who: 2
+    - text: And you have money on it.
+      voice: {fileID: 8300000, guid: dcd27ec4e13de20ddf25af7dbe79aef8, type: 3}
+      who: 1
+    - text: My garage is on it. You will need a muscle car. Nothing else is quick enough.
+      voice: {fileID: 8300000, guid: 4ee5ac3f1ba57af0b15f0e144fbc6f02, type: 3}
+      who: 2
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 1
+    goal: Find a muscle car and take it
+    place: 0
+    car: 3
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk: []
+    call:
+      text: Long nose, two stripes, and very loud. You can't miss it.
+      voice: {fileID: 8300000, guid: 6d62b6557cad726c13cd2e4e463692f4, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 4
+    goal: Drive through every light in time
+    place: 0
+    car: -1
+    points:
+    - {x: -42, y: 0}
+    - {x: -42, y: 42}
+    - {x: 0, y: 70}
+    - {x: 42, y: 42}
+    - {x: 70, y: 14}
+    - {x: 70, y: -42}
+    - {x: 28, y: -70}
+    - {x: -14, y: -42}
+    - {x: -42, y: -14}
+    time: 150
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk: []
+    call:
+      text: Go, go, go! Brake before the corner, not in it!
+      voice: {fileID: 8300000, guid: c2f671eabcc7945ab0f218f8a624f8b6, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: What a lap!
+    failNote: 
+  - kind: 0
+    goal: Tell Santos who won
+    place: 5
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk:
+    - text: For a moment, nobody in the garage says a word.
+      voice: {fileID: 8300000, guid: 50673073f5be02ed5987b6490f732e71, type: 3}
+      who: 0
+    - text: That is a new record. My garage stays my garage!
+      voice: {fileID: 8300000, guid: 403ee2faf09f54f5fc5b90b2d70b5bf2, type: 3}
+      who: 2
+    - text: The brakes are finished, by the way.
+      voice: {fileID: 8300000, guid: a7b13f9f0b0b8aca22b9732e2e32e027, type: 3}
+      who: 1
+    - text: Of course they are. You used them.
+      voice: {fileID: 8300000, guid: e1a235f0a8b0236607fe7e849f4ee74f, type: 3}
+      who: 2
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  saveName: 1a568698423ce48c8bd2ca9999749390

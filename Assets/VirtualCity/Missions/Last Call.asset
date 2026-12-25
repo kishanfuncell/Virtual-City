@@ -1,0 +1,260 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbb675bff0328edb74e5d73d441bd0ca, type: 3}
+  m_Name: Last Call
+  m_EditorClassIdentifier: VirtualCity::VirtualCity.Mission
+  title: Last Call
+  brief: Three guests, one taxi and the biggest night Neon Bay has ever seen.
+  host: 4
+  reward: 50
+  difficulty: 3
+  poster: {fileID: 2800000, guid: dd8c3a79fe2be2c8f2fa7ec18a8f9111, type: 3}
+  spotOnMap: {x: 0, y: 0}
+  steps:
+  - kind: 0
+    goal: Go into the Night Market and see Rodriguez
+    place: 4
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk:
+    - text: Every lamp is lit. Rodriguez has a list with three names on it.
+      voice: {fileID: 8300000, guid: 64aafbb6c827badc406ddfc7b7e0c9b9, type: 3}
+      who: 0
+    - text: Tonight the whole Bay is invited to The Velvet. And three guests have no ride.
+      voice: {fileID: 8300000, guid: 12fec879af6cf61e40bd2bfb66c0f78b, type: 3}
+      who: 2
+    - text: Let me guess. I need a taxi.
+      voice: {fileID: 8300000, guid: 9063bcd4af15964e92254cd8a86e19de, type: 3}
+      who: 1
+    - text: You learn fast. Bring them, then come to The Velvet yourself.
+      voice: {fileID: 8300000, guid: e679789269ea010379df3c7cbcdb8683, type: 3}
+      who: 2
+    - text: What are we celebrating?
+      voice: {fileID: 8300000, guid: 50fdfa5416e48f134c5df8448578e96e, type: 3}
+      who: 1
+    - text: Drive first. Ask later.
+      voice: {fileID: 8300000, guid: f0c13cf3bedd753017d9f19b8ca631eb, type: 3}
+      who: 2
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 1
+    goal: Find a yellow taxi and take it
+    place: 0
+    car: 1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk: []
+    call:
+      text: Yellow roof sign, same as across the water.
+      voice: {fileID: 8300000, guid: 77fbf6607609f005ef5eb9aa30b63f25, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 7
+    goal: Pick up the Lawyer on the shore road
+    place: 0
+    car: -1
+    points:
+    - {x: 56, y: -67.1}
+    time: 0
+    fragile: 0
+    guest: 24
+    guestName: Lawyer
+    talk:
+    - text: You are four minutes late. I have written it down.
+      voice: {fileID: 8300000, guid: da6b8d9bccc35a3cc16ec273e9c16060, type: 3}
+      who: 3
+    call:
+      text: First one is a lawyer. Do not let him talk about parking.
+      voice: {fileID: 8300000, guid: f290b6b4577230af70b3a47dc20267de, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 8
+    goal: Drive the Lawyer to the Star Cinema
+    place: 0
+    car: -1
+    points:
+    - {x: 28.6, y: -11.1}
+    time: 80
+    fragile: 0
+    guest: 24
+    guestName: Lawyer
+    talk:
+    - text: You know you can't park in front of a cinema?
+      voice: {fileID: 8300000, guid: 56c6d04de00760d1fa43b172d54c32b0, type: 3}
+      who: 3
+    - text: I don't park. I stop.
+      voice: {fileID: 8300000, guid: d25b15e0adb8afddabdb034dff9727f8, type: 3}
+      who: 1
+    - text: Interesting. I will use that one.
+      voice: {fileID: 8300000, guid: 674ec88caf35ea85c41a7bc2788fef1b, type: 3}
+      who: 3
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: No charge for the advice. This time.
+      voice: {fileID: 8300000, guid: e180842aa6026a2d4cad5f5d2ef94f3b, type: 3}
+    doneNote: 
+    failNote: 
+  - kind: 7
+    goal: Pick up the Customer by the north wall
+    place: 0
+    car: -1
+    points:
+    - {x: 56, y: 66.9}
+    time: 0
+    fragile: 0
+    guest: 28
+    guestName: Customer
+    talk:
+    - text: Finally. Club Vega. And no music.
+      voice: {fileID: 8300000, guid: 806fc6f2be7b7474a809eb8d570f0ca0, type: 3}
+      who: 3
+    call:
+      text: Next one is in a bad mood. He is always in a bad mood.
+      voice: {fileID: 8300000, guid: 2e6d37fa4ef82d3c4dbf509a5ec7beec, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 8
+    goal: Take the Customer to Club Vega
+    place: 0
+    car: -1
+    points:
+    - {x: 28.6, y: 16.9}
+    time: 75
+    fragile: 0
+    guest: 28
+    guestName: Customer
+    talk:
+    - text: You go to a club, and you don't like music?
+      voice: {fileID: 8300000, guid: f86ae8981e340c7f98b5bf1e0c73ac09, type: 3}
+      who: 1
+    - text: I like it. I just don't like it when other people like it.
+      voice: {fileID: 8300000, guid: 49dbaeeb981de9a443ca8e805570f1ff, type: 3}
+      who: 3
+    - text: You will love this party.
+      voice: {fileID: 8300000, guid: 74d8aa22f4b15d4d728db2b9f01fbd91, type: 3}
+      who: 1
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: Hm. That was not terrible.
+      voice: {fileID: 8300000, guid: d69572615ef817ffdb8a893506d1a5cc, type: 3}
+    doneNote: 
+    failNote: 
+  - kind: 7
+    goal: Pick up the Doctor by the lighthouse road
+    place: 0
+    car: -1
+    points:
+    - {x: -67.1, y: 28}
+    time: 0
+    fragile: 0
+    guest: 20
+    guestName: Doctor
+    talk:
+    - text: You again! The keeper is fine. He is moving the piano back.
+      voice: {fileID: 8300000, guid: b6bba3737a02cc6b28e25ae431eeed97, type: 3}
+      who: 3
+    call:
+      text: Last one. A doctor, over from Port Mercer. He says he knows you.
+      voice: {fileID: 8300000, guid: f7f3c57a74492f7ab265b1298fba0125, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 8
+    goal: Get the Doctor to The Velvet
+    place: 0
+    car: -1
+    points:
+    - {x: 0.6, y: -11.1}
+    time: 75
+    fragile: 0
+    guest: 20
+    guestName: Doctor
+    talk:
+    - text: Half of Port Mercer is coming tonight. Did nobody tell you?
+      voice: {fileID: 8300000, guid: ae5d0a9b3b973b40327b4d8b892f7357, type: 3}
+      who: 3
+    - text: Tell me what?
+      voice: {fileID: 8300000, guid: 62e790f40fb2040c0938bbe1a42d3354, type: 3}
+      who: 1
+    - text: Oh. Then I said nothing.
+      voice: {fileID: 8300000, guid: 51f703d4a34061d1354913cae5e9838b, type: 3}
+      who: 3
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: See you inside. Act surprised.
+      voice: {fileID: 8300000, guid: b3525161c1e5d0744a083368bf1be474, type: 3}
+    doneNote: 
+    failNote: 
+  - kind: 0
+    goal: Go into The Velvet
+    place: 0
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk:
+    - text: Everybody is already here. They have been waiting for one man.
+      voice: {fileID: 8300000, guid: 8a3e7d6682beb1388c0987d89a02cf92, type: 3}
+      who: 0
+    - text: Surprise! Two towns, and everybody in them owes you a favour.
+      voice: {fileID: 8300000, guid: 03aba140bd86898074324f1ca783c663, type: 3}
+      who: 2
+    - text: I only drove around a little.
+      voice: {fileID: 8300000, guid: 34cbe2d5b4ef7755efc580f56a6e85cc, type: 3}
+      who: 1
+    - text: That is what they all say. Raise your glasses. To Jack!
+      voice: {fileID: 8300000, guid: 38942bfc9080de4072decbe59489d013, type: 3}
+      who: 2
+    - text: Outside, a new sign lights up over Neon Bay. It has his name on it.
+      voice: {fileID: 8300000, guid: 54bd6874aec583b669ddbf95918a0010, type: 3}
+      who: 0
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  saveName: bf47aebf147bb470ca3bbd4c4b29ee02

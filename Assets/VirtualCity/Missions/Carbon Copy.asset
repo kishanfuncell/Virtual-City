@@ -1,0 +1,149 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbb675bff0328edb74e5d73d441bd0ca, type: 3}
+  m_Name: Carbon Copy
+  m_EditorClassIdentifier: VirtualCity::VirtualCity.Mission
+  title: Carbon Copy
+  brief: Follow the delivery van and find out who prints fake contracts.
+  host: 4
+  reward: 30
+  difficulty: 3
+  poster: {fileID: 2800000, guid: cac6fab25282e35811e5def6bb90e16e, type: 3}
+  spotOnMap: {x: 0, y: 0}
+  steps:
+  - kind: 0
+    goal: Go into the Blue Room and see Chen
+    place: 4
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk:
+    - text: Two bands wait at the Blue Room. Both say they are booked tonight.
+      voice: {fileID: 8300000, guid: 2c1efbf97a48627d132e2228144f4816, type: 3}
+      who: 0
+    - text: Somebody sells fake contracts. The paper comes in a delivery van.
+      voice: {fileID: 8300000, guid: 158744f454ccd142cde74c1b2a5e2e77, type: 3}
+      who: 2
+    - text: You want me to stop it?
+      voice: {fileID: 8300000, guid: c3d402e6020b7c4ba2ec38feb7c5cbfb, type: 3}
+      who: 1
+    - text: No. Follow it. I want to know where it goes.
+      voice: {fileID: 8300000, guid: 7467083e3574e2ef131a4e8e77d587e5, type: 3}
+      who: 2
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 1
+    goal: Take a car from the street
+    place: 0
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk: []
+    call:
+      text: Nothing too loud. He knows my car.
+      voice: {fileID: 8300000, guid: cc80a6cba1b8bd7b056c260f6d4a0ec9, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 6
+    goal: Follow the van, not too close
+    place: 0
+    car: -1
+    points: []
+    time: 60
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk: []
+    call:
+      text: Stay on him, but leave some room.
+      voice: {fileID: 8300000, guid: 00e80e8849af44cfa0747266a6c474c5, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: He went into the Print Works
+    failNote: 
+  - kind: 0
+    goal: Look inside the Print Works
+    place: 5
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk:
+    - text: The paper on the press is still warm. Sofia locks the drawer.
+      voice: {fileID: 8300000, guid: 33fc491af9f02fc68a0d5a566727bd9b, type: 3}
+      who: 0
+    - text: Fake contracts? Someone used my paper, Jack. Not my name.
+      voice: {fileID: 8300000, guid: 590d572529e0b69a99398147c5af17fc, type: 3}
+      who: 2
+    - text: Can you prove it?
+      voice: {fileID: 8300000, guid: 097a5b275c35cbfeb90e918055943e4e, type: 3}
+      who: 1
+    - text: Every real sheet has my watermark. Show Chen this one.
+      voice: {fileID: 8300000, guid: ed4d2ff2cc2f8071cc33bb908d074c16, type: 3}
+      who: 2
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 0
+    goal: Take the proof back to Chen
+    place: 4
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk:
+    - text: Chen holds both contracts up to the lamp. Only one shows a star.
+      voice: {fileID: 8300000, guid: 5ce15d99bd04a7c501e572d86e7a0270, type: 3}
+      who: 0
+    - text: So the second band is lying. And their manager just left through the kitchen.
+      voice: {fileID: 8300000, guid: b3d4b9255e2c2db8a6b08aacf353589f, type: 3}
+      who: 2
+    - text: Do I follow him too?
+      voice: {fileID: 8300000, guid: 3ec5f15974dd11044b6a236a0dc29813, type: 3}
+      who: 1
+    - text: Let him run. Tonight we have music.
+      voice: {fileID: 8300000, guid: 74941b2f3996336e5e975142ab3b5141, type: 3}
+      who: 2
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  saveName: 544d6d6ac7c0b4aa4bc1eb9e41da37a4

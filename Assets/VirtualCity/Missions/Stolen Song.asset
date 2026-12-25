@@ -1,0 +1,149 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbb675bff0328edb74e5d73d441bd0ca, type: 3}
+  m_Name: Stolen Song
+  m_EditorClassIdentifier: VirtualCity::VirtualCity.Mission
+  title: Stolen Song
+  brief: Somebody sells Dino's new song on the street. Follow the car that delivers it.
+  host: 2
+  reward: 40
+  difficulty: 3
+  poster: {fileID: 2800000, guid: b9db6ed0023cacceb0b69d4328b0004f, type: 3}
+  spotOnMap: {x: 0, y: 0}
+  steps:
+  - kind: 0
+    goal: Go into Club Vega and see Dino
+    place: 2
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk:
+    - text: The bass stops in the middle of the song. Dino does not look happy.
+      voice: {fileID: 8300000, guid: 98f2430e530366ca6b1676f34e631837, type: 3}
+      who: 0
+    - text: They play my new song on the beach. I have not even finished it.
+      voice: {fileID: 8300000, guid: 6a823a364bd9a9b9f8a0a07fbc2ef485, type: 3}
+      who: 2
+    - text: So somebody took it from here.
+      voice: {fileID: 8300000, guid: df5d4304e8df16d18c7c22df82bd1d78, type: 3}
+      who: 1
+    - text: A Mercer GT waits outside every night. Follow it. I want to know who listens.
+      voice: {fileID: 8300000, guid: f66a4b5d739ab440305342d361085f16, type: 3}
+      who: 2
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 1
+    goal: Take a car from the street
+    place: 0
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk: []
+    call:
+      text: Anything with a radio. But keep it off, please.
+      voice: {fileID: 8300000, guid: 2ca24ce45c7c57dd4c5c02e6228abd44, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 6
+    goal: Follow the Mercer GT, not too close
+    place: 0
+    car: 8
+    points: []
+    time: 60
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk: []
+    call:
+      text: Leave some room. He looks in his mirror a lot.
+      voice: {fileID: 8300000, guid: 4055cd8a5e8d76a70c7c868849acb99c, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: It stopped at the Night Market
+    failNote: 
+  - kind: 0
+    goal: Look inside the Night Market
+    place: 4
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk:
+    - text: Between the melons stands a box of discs. The labels are written by hand.
+      voice: {fileID: 8300000, guid: 04404512ea61d183adc0ddc774a61c68, type: 3}
+      who: 0
+    - text: A man in a fast car brings them. I thought it was free music, Jack!
+      voice: {fileID: 8300000, guid: 76faa41d9a5ce76538ccb0808e74bb15, type: 3}
+      who: 2
+    - text: Free for him. Whose writing is this?
+      voice: {fileID: 8300000, guid: 0b86c1d903ed7437f32fadf9cff5c57a, type: 3}
+      who: 1
+    - text: That is easy. He signs for his oranges every Friday. It is Dino's own drummer.
+      voice: {fileID: 8300000, guid: a6ca13d06fa3116e7d149c1cc2048977, type: 3}
+      who: 2
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 0
+    goal: Tell Dino who it was
+    place: 2
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk:
+    - text: The song stops again. Dino cannot believe the name.
+      voice: {fileID: 8300000, guid: 7be2e70d76542575312929c1c14b6de1, type: 3}
+      who: 0
+    - text: My drummer! He told me the song needs more drums.
+      voice: {fileID: 8300000, guid: 257e6375715f81a2bf44433138685972, type: 3}
+      who: 2
+    - text: Does it?
+      voice: {fileID: 8300000, guid: b7bd92168978b468b1a0561334c33616, type: 3}
+      who: 1
+    - text: Yes. That is the worst part. He gets half, and he pays for the discs.
+      voice: {fileID: 8300000, guid: b78605c2e3bee506f668ebc5526d8cf4, type: 3}
+      who: 2
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  saveName: dcc619ce48ca949dbbbacab55f8c4b01

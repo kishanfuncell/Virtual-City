@@ -1,0 +1,279 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbb675bff0328edb74e5d73d441bd0ca, type: 3}
+  m_Name: Meter Running
+  m_EditorClassIdentifier: VirtualCity::VirtualCity.Mission
+  title: Meter Running
+  brief: Three customers, no driver. Take a taxi and get them there on time.
+  host: 3
+  reward: 30
+  difficulty: 2
+  poster: {fileID: 2800000, guid: a39524fe371b98bed46be026d9cf3e3b, type: 3}
+  spotOnMap: {x: 0, y: 0}
+  steps:
+  - kind: 0
+    goal: Go into Motor Works and see Vik
+    place: 3
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk:
+    - text: A radio crackles on Vik's bench. Three voices, all asking for a taxi.
+      voice: {fileID: 8300000, guid: 6461ce7d1ffc4a4e7cce7c42fae06dd2, type: 3}
+      who: 0
+    - text: My cousin runs the cab radio. Three customers and not one driver.
+      voice: {fileID: 8300000, guid: a98e48d80619a5f5edffa232dc405083, type: 3}
+      who: 2
+    - text: I don't have a taxi.
+      voice: {fileID: 8300000, guid: 839deabd006dae88fc11960929854383, type: 3}
+      who: 1
+    - text: This town has two. One of them is about to change hands.
+      voice: {fileID: 8300000, guid: 49ee69ed18471ef168463acfc4595dda, type: 3}
+      who: 2
+    - text: And my cut?
+      voice: {fileID: 8300000, guid: c806497397643e53641dbac622591d1d, type: 3}
+      who: 1
+    - text: Everything on the meter. Be polite, be quick, and bring the cab back here.
+      voice: {fileID: 8300000, guid: d2f2bc10011d579e5ba1f8ee05770d45, type: 3}
+      who: 2
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 1
+    goal: Find a yellow taxi and take it
+    place: 0
+    car: 1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk: []
+    call:
+      text: Yellow, with a sign on the roof. You can't miss it.
+      voice: {fileID: 8300000, guid: 927b542e06ff8fa175d4d8b3a1f8d8bb, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 7
+    goal: Pick up the Neighbor at the cinema
+    place: 0
+    car: -1
+    points:
+    - {x: -27.5, y: 66.9}
+    time: 0
+    fragile: 0
+    guest: 27
+    guestName: Neighbor
+    talk:
+    - text: Finally, a taxi! To the pier, please.
+      voice: {fileID: 8300000, guid: 901a631e673b1aa7b4e75550b139420b, type: 3}
+      who: 3
+    call:
+      text: First one is outside the big cinema. She has been waving for a while.
+      voice: {fileID: 8300000, guid: 629435ebdba0c31aca5eac101457c9eb, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 8
+    goal: Drive the Neighbor to the pier
+    place: 0
+    car: -1
+    points:
+    - {x: 11, y: -72.9}
+    time: 80
+    fragile: 0
+    guest: 27
+    guestName: Neighbor
+    talk:
+    - text: He is waiting by the big wheel. My first date in nine years.
+      voice: {fileID: 8300000, guid: 07a283d75b8df92cf87540d216e09bda, type: 3}
+      who: 3
+    - text: Nervous?
+      voice: {fileID: 8300000, guid: c8563b34ded621bd9c7e5bac89e3e58e, type: 3}
+      who: 1
+    - text: Only about your driving.
+      voice: {fileID: 8300000, guid: 901d038147fb3c41b6596c6f08e9195c, type: 3}
+      who: 3
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: Right on time. Wish me luck!
+      voice: {fileID: 8300000, guid: 0ae00ba70a44739e843381512802634c, type: 3}
+    doneNote: 
+    failNote: 
+  - kind: 7
+    goal: Pick up the Doctor at the diner
+    place: 0
+    car: -1
+    points:
+    - {x: 1, y: -67.1}
+    time: 0
+    fragile: 0
+    guest: 20
+    guestName: Doctor
+    talk:
+    - text: Quick, to the lighthouse! The keeper has hurt his back.
+      voice: {fileID: 8300000, guid: cbf0120ef609b73e48de2ebdea25b5b2, type: 3}
+      who: 3
+    call:
+      text: Next is a doctor at the diner, just round the corner.
+      voice: {fileID: 8300000, guid: 27697fc3954b267e936fb0d2bd67fbb6, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 8
+    goal: Take the Doctor to the lighthouse road
+    place: 0
+    car: -1
+    points:
+    - {x: -67.1, y: 56}
+    time: 85
+    fragile: 0
+    guest: 20
+    guestName: Doctor
+    talk:
+    - text: Is it serious?
+      voice: {fileID: 8300000, guid: 7f3bc9023925add1b1e021da0f547f81, type: 3}
+      who: 1
+    - text: He is ninety, and he tried to move a piano.
+      voice: {fileID: 8300000, guid: 4311799361b1eb7455ee0f3838cfed05, type: 3}
+      who: 3
+    - text: In a lighthouse?
+      voice: {fileID: 8300000, guid: cb7ab1a3d8f17fdc629c20a5d5d61bfd, type: 3}
+      who: 1
+    - text: That was my first question too.
+      voice: {fileID: 8300000, guid: 89b220cff15a6006201ad967034e4179, type: 3}
+      who: 3
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: Fast, and in one piece. Send me the bill.
+      voice: {fileID: 8300000, guid: 20030311c2864cc7bacb1f18e4770c2e, type: 3}
+    doneNote: 
+    failNote: 
+  - kind: 7
+    goal: Pick up the last customer by the phone box
+    place: 0
+    car: -1
+    points:
+    - {x: -44.9, y: 56}
+    time: 0
+    fragile: 0
+    guest: 18
+    guestName: Drummer's mom
+    talk:
+    - text: The Knox Club, dear. My boy plays the drums tonight.
+      voice: {fileID: 8300000, guid: 9f768546486b73d3274b601256bb8d37, type: 3}
+      who: 3
+    call:
+      text: Last one. A lady by the phone box, all dressed up.
+      voice: {fileID: 8300000, guid: 3cedbd989a6377aa3f991d0eb98a5eea, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 8
+    goal: Get her to Knox before the show
+    place: 0
+    car: -1
+    points:
+    - {x: 0.6, y: -11.1}
+    time: 75
+    fragile: 0
+    guest: 18
+    guestName: Drummer's mom
+    talk:
+    - text: Nine years of noise in my kitchen. Tonight they pay him for it.
+      voice: {fileID: 8300000, guid: 5af1da492f5f5d7dac43d35ad2b0aa89, type: 3}
+      who: 3
+    - text: Is he any good?
+      voice: {fileID: 8300000, guid: c9841ded35b1826642968107ec9e1cc5, type: 3}
+      who: 1
+    - text: He is loud. That is half of it.
+      voice: {fileID: 8300000, guid: 54566a993beacef586c8c259d0e72be0, type: 3}
+      who: 3
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: Keep the change, dear. And eat something.
+      voice: {fileID: 8300000, guid: 20c0d494d3b8a3ed73f0d38f090e3337, type: 3}
+    doneNote: 
+    failNote: 
+  - kind: 2
+    goal: Bring the taxi back to Motor Works
+    place: 0
+    car: -1
+    points:
+    - {x: 0, y: 11.45}
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk: []
+    call:
+      text: Three out of three! Bring her home.
+      voice: {fileID: 8300000, guid: 5a775e6965d21b06b7d925c018b82ce4, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 0
+    goal: See Vik inside
+    place: 3
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk:
+    - text: The meter ticks once more, then stops.
+      voice: {fileID: 8300000, guid: a6a6ae941023ab12176af74d132fa6a4, type: 3}
+      who: 0
+    - text: Three happy customers. One of them asked if you have eaten.
+      voice: {fileID: 8300000, guid: 48275945033bc561241d51e1aa379cf1, type: 3}
+      who: 2
+    - text: I can guess which one.
+      voice: {fileID: 8300000, guid: 69b44c5684217431e5cd5c8d04ac1336, type: 3}
+      who: 1
+    - text: Here is your cut. My cousin wants you back tomorrow.
+      voice: {fileID: 8300000, guid: b7e74eed998ac36bf8e9b84495b76af6, type: 3}
+      who: 2
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  saveName: c896be4e492f64bd7883da76d0b9dc3d

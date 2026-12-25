@@ -1,0 +1,263 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 992b7f2c1f203a5f5d45824166de620e, type: 3}
+  m_Name: CityBook
+  m_EditorClassIdentifier: VirtualCity::VirtualCity.CityBook
+  replayReward: 5
+  towns:
+  - name: Port Mercer
+    missions:
+    - {fileID: 11400000, guid: 134c90ace2d6c409fa6ad540b20b11e5, type: 2}
+    - {fileID: 11400000, guid: a50f9b58338144257b1acb7510da6cca, type: 2}
+    - {fileID: 11400000, guid: d6c392f941cbd421f95eb1a16f590211, type: 2}
+    - {fileID: 11400000, guid: 9dcd7a1ccde8940828b03d6bfeef3d1c, type: 2}
+    - {fileID: 11400000, guid: 544d6d6ac7c0b4aa4bc1eb9e41da37a4, type: 2}
+    - {fileID: 11400000, guid: d18d12634ce8e4d51b1a071a9e31384b, type: 2}
+    - {fileID: 11400000, guid: c896be4e492f64bd7883da76d0b9dc3d, type: 2}
+    places:
+    - name: Knox Club
+      host: 0
+      hostName: 
+      trade: 0
+      explore:
+        scene: The bass cuts out at Knox. Cookie has one ear to the street.
+        opening: Jack, the van with our drum kit never showed. Show starts at eight.
+        askA: Where was it last seen?
+        answerA: Elena saw it by the market. Head east. I'll keep the crowd here.
+        askB: Can you cover the silence?
+        answerB: Give me two spoons and a glass. I can cover five minutes.
+        leadsTo: 1
+        voices:
+        - {fileID: 8300000, guid: 197978ef75dda5c4870afff0b18581bc, type: 3}
+        - {fileID: 8300000, guid: d9bc8f238524bc3b0b033259f2b694cb, type: 3}
+        - {fileID: 8300000, guid: 30e15c0df89a951134bfb7d838fb4147, type: 3}
+        - {fileID: 8300000, guid: ca6de192653e133cb2f2057ea2d9e927, type: 3}
+        - {fileID: 8300000, guid: cee348b154e848a6d5cb66ea8bdd06f2, type: 3}
+        - {fileID: 8300000, guid: c2680926bbf5c026eb24610a011f81e5, type: 3}
+    - name: Corner Market
+      host: 1
+      hostName: 
+      trade: 1
+      explore:
+        scene: A trail of crushed oranges runs from the market to the curb.
+        opening: That van almost took my stall with it. The driver left a ticket behind.
+        askA: Read me the ticket.
+        answerA: Mercer Hall. Row three. Ask Rachel who booked that seat.
+        askB: Is everyone okay?
+        answerB: My nephew jumped clear. I wish I could say the same for the fruit.
+        leadsTo: 2
+        voices:
+        - {fileID: 8300000, guid: 8867f56df5df62838a882426d4298530, type: 3}
+        - {fileID: 8300000, guid: 7d4008a6ced210ed5a2b38f8065eb729, type: 3}
+        - {fileID: 8300000, guid: 4ffdd9cc6acf9aa3d043d2d391ed2f79, type: 3}
+        - {fileID: 8300000, guid: 687e1b363ef6ddf50a880526bb1be330, type: 3}
+        - {fileID: 8300000, guid: 12e4e83d56d42e779dc5ef23e27cb928, type: 3}
+        - {fileID: 8300000, guid: 5f0cd61f7572ca7d4e89915c2189563b, type: 3}
+    - name: Mercer Hall
+      host: 2
+      hostName: 
+      trade: 2
+      explore:
+        scene: The ticket office is closed. Rachel is counting the empty seats.
+        opening: Row three? That's our sound guy. He called in from a garage.
+        askA: Which garage?
+        answerA: Motor Works. Vik knows every engine in this town by ear.
+        askB: Keep his seat open.
+        answerB: I'll put a coat on it. Tell him the balcony lights are working again.
+        leadsTo: 3
+        voices:
+        - {fileID: 8300000, guid: 382d03d32d3e63a252429fb00055e970, type: 3}
+        - {fileID: 8300000, guid: 928e21c6b5806937728b42b49c2be372, type: 3}
+        - {fileID: 8300000, guid: 72a475fef98340bf8f5071bc202e2a4c, type: 3}
+        - {fileID: 8300000, guid: 81a54e12fd98911ac0626d481e079c81, type: 3}
+        - {fileID: 8300000, guid: e88bfc7e04690694d51769c901200f26, type: 3}
+        - {fileID: 8300000, guid: 6a3109bc80d8a513b3b00d4650be72cb, type: 3}
+    - name: Motor Works
+      host: 3
+      hostName: 
+      trade: 3
+      explore:
+        scene: Oil darkens the pavement. A single drumstick lies in the gutter.
+        opening: The van threw a belt. I got the gear out before the tow truck came.
+        askA: Where's the kit?
+        answerA: At the Blue Room with Chen. Take the road west.
+        askB: Can the van make it back?
+        answerB: By tomorrow, sure. Tonight, you'll want another ride.
+        leadsTo: 4
+        voices:
+        - {fileID: 8300000, guid: 34f2ffb3ede5a2aea4722cdddcb95fb7, type: 3}
+        - {fileID: 8300000, guid: 15f9af57aa1e13f29ddc5525d36c02e6, type: 3}
+        - {fileID: 8300000, guid: 860b3b1842154318202cf02993cf1715, type: 3}
+        - {fileID: 8300000, guid: 08d30f4d7c1e478d20e89329dc10a5a5, type: 3}
+        - {fileID: 8300000, guid: 9bcae89b11b01c125da0bc166b100ae6, type: 3}
+        - {fileID: 8300000, guid: 63361979954a20cb48642920c0ddbc24, type: 3}
+    - name: Blue Room
+      host: 4
+      hostName: 
+      trade: 4
+      explore:
+        scene: A snare rattles every time the Blue Room door swings shut.
+        opening: I've got two bands claiming the same kit. Got a receipt?
+        askA: Who printed the order?
+        answerA: Sofia. Print Works, south of here. Tell her it's the carbon copy I need.
+        askB: Check the bass drum.
+        answerB: Two initials under the rim. Good eye, Jack. I'll call the owner.
+        leadsTo: 5
+        voices:
+        - {fileID: 8300000, guid: fc834c06a74216782e027bb41d714296, type: 3}
+        - {fileID: 8300000, guid: 2973a60f0e2266cbec8b668e688d6ab2, type: 3}
+        - {fileID: 8300000, guid: 62742639780d176ed5784fb567fe28dd, type: 3}
+        - {fileID: 8300000, guid: 446a2741ea8df3f9aa28eab75abb31d3, type: 3}
+        - {fileID: 8300000, guid: e61d676f70693ba772c1981013b27d4a, type: 3}
+        - {fileID: 8300000, guid: e6701c1e16ab7fb4cb9c0a0081607292, type: 3}
+    - name: Print Works
+      host: 5
+      hostName: 
+      trade: 5
+      explore:
+        scene: Fresh posters are drying in the window. One bears the Knox crest.
+        opening: Cookie's carbon copy? Already sent. Chen's loading the drums now.
+        askA: I'll tell Cookie.
+        answerA: Take the east road to Knox. You might even make the first song.
+        askB: Save a poster for me.
+        answerB: This one's yours. Mind the ink on the gold letters.
+        leadsTo: 0
+        voices:
+        - {fileID: 8300000, guid: 87c639db0aab9b14dfc1f384822286b2, type: 3}
+        - {fileID: 8300000, guid: 832be47f5173fb1449f434d8341ec9e2, type: 3}
+        - {fileID: 8300000, guid: 81cbcab1368fc4e061600988c5ce75e4, type: 3}
+        - {fileID: 8300000, guid: e9d6f4af5c141115f643edbe726f647c, type: 3}
+        - {fileID: 8300000, guid: 086e669d1c14a5a3dd75fdcf979a4844, type: 3}
+        - {fileID: 8300000, guid: 906723c3e1ad6957ee8b98a189b549e0, type: 3}
+  - name: Neon Bay
+    missions:
+    - {fileID: 11400000, guid: 4f5802368cd5f4bf69ed7a88703da898, type: 2}
+    - {fileID: 11400000, guid: 59c0adc55875644b898d39daebe8ded6, type: 2}
+    - {fileID: 11400000, guid: cb06e12530d884f89a526261de4a3689, type: 2}
+    - {fileID: 11400000, guid: 1a568698423ce48c8bd2ca9999749390, type: 2}
+    - {fileID: 11400000, guid: dcc619ce48ca949dbbbacab55f8c4b01, type: 2}
+    - {fileID: 11400000, guid: bf47aebf147bb470ca3bbd4c4b29ee02, type: 2}
+    places:
+    - name: The Velvet
+      host: 6
+      hostName: 
+      trade: 4
+      explore:
+        scene: The Velvet is quiet before midnight. Viktor keeps one eye on the door.
+        opening: Somebody left a silver key on my bar. Nobody here will say what it opens.
+        askA: Who sat there last?
+        answerA: A man from the cinema. He smelled of popcorn and hurry. Ask Mia.
+        askB: Try it on your own doors.
+        answerB: I did. All nine of them. I even tried the piano.
+        leadsTo: 1
+        voices:
+        - {fileID: 8300000, guid: 703500abfc2b1ecf5d6c46ffb84514ea, type: 3}
+        - {fileID: 8300000, guid: 34f5f720a18003bb4f434917d23d5dfb, type: 3}
+        - {fileID: 8300000, guid: ffc9b98ab6e802099485b36e2e2335b9, type: 3}
+        - {fileID: 8300000, guid: 27b70459b2275a3796502429de865376, type: 3}
+        - {fileID: 8300000, guid: 257f73f93a0938d3a2482bc1e7ead227, type: 3}
+        - {fileID: 8300000, guid: fd37ae6be14af4c48690643183364de5, type: 3}
+    - name: Star Cinema
+      host: 27
+      hostName: Mia
+      trade: 2
+      explore:
+        scene: The late film has started. Mia counts tickets by the light of the screen.
+        opening: A silver key? One of my guests lost one. He dances more than he watches.
+        askA: Where does he dance?
+        answerA: Club Vega, next to the speakers. Dino knows everybody by their shoes.
+        askB: What film is on?
+        answerB: The one where the driver is the hero. I thought of you.
+        leadsTo: 2
+        voices:
+        - {fileID: 8300000, guid: 237478266bafc3a75e7df5d7f8a67619, type: 3}
+        - {fileID: 8300000, guid: 168c7a7d1904fc648e2e13c6a6b37716, type: 3}
+        - {fileID: 8300000, guid: a53c424981d30bd0be00ef22e89ec710, type: 3}
+        - {fileID: 8300000, guid: a64a97fd5974a8718ec6f06fe66754ec, type: 3}
+        - {fileID: 8300000, guid: c11113ffd32387fac3963dd2710eb1ee, type: 3}
+        - {fileID: 8300000, guid: 5e18eba7621647bdff5fecbca618ae9b, type: 3}
+    - name: Club Vega
+      host: 10
+      hostName: 
+      trade: 0
+      explore:
+        scene: The floor of Club Vega is full. Dino waits for the next song.
+        opening: Shoes with silver tips? That is the man who writes the crossword. He works at night.
+        askA: For which paper?
+        answerA: There is only one. The Night Post, straight up the road. Harris pays him in coffee.
+        askB: Play something slow.
+        answerB: This is slow. You should hear it when I am in a hurry.
+        leadsTo: 3
+        voices:
+        - {fileID: 8300000, guid: f4509f673f8e3a32e85c032c7a398614, type: 3}
+        - {fileID: 8300000, guid: 78f43cdce4f08300d30c3e3e7294763e, type: 3}
+        - {fileID: 8300000, guid: e3789bb299a6fc76349f9049500f0a3a, type: 3}
+        - {fileID: 8300000, guid: 8a9e1fadae0f49032a9046c9ce14a727, type: 3}
+        - {fileID: 8300000, guid: ba4ba222a11b76de4b1a7569b47e85aa, type: 3}
+        - {fileID: 8300000, guid: cd4e678ca7522dba3f207d8b5fa75bf1, type: 3}
+    - name: Night Post
+      host: 26
+      hostName: Harris
+      trade: 5
+      explore:
+        scene: A bell rings at the Night Post. Nobody looks up from the desks.
+        opening: My crossword man went home early. He cannot open his own lunch box, he says.
+        askA: So the key is for his lunch?
+        answerA: He buys it at the Night Market. Rodriguez keeps a box there for regulars.
+        askB: Give me a hard word.
+        answerB: Seven letters, always late. No, not you. The answer is evening.
+        leadsTo: 4
+        voices:
+        - {fileID: 8300000, guid: 2e291d50212c021bbae454df92f31f76, type: 3}
+        - {fileID: 8300000, guid: 4e1e54bbf8cb32a9bd21e91ee78fb4fe, type: 3}
+        - {fileID: 8300000, guid: 9ee8638dc3245eda91695a98a4a2d6a5, type: 3}
+        - {fileID: 8300000, guid: 707f22a020df42368af5a34898d12733, type: 3}
+        - {fileID: 8300000, guid: a0a20940303cf323432ddf7bf7a13734, type: 3}
+        - {fileID: 8300000, guid: ac8788fd2c2355a1ab2047012d0e0dfb, type: 3}
+    - name: Night Market
+      host: 17
+      hostName: 
+      trade: 1
+      explore:
+        scene: The Night Market smells of oranges. Rodriguez knows the price of every one.
+        opening: That is the key to box nine! There is a carburettor in it, not lunch.
+        askA: Who would lock that up?
+        answerA: Santos. He hides the good parts from himself, so that he can sleep.
+        askB: What do you recommend?
+        answerB: The oranges. And do not ask about the fish on a Thursday.
+        leadsTo: 5
+        voices:
+        - {fileID: 8300000, guid: 756cbdf0cb27f803050cef4e7863b041, type: 3}
+        - {fileID: 8300000, guid: e0e7fdb0beb129aeaaa1c2f1e0ada40b, type: 3}
+        - {fileID: 8300000, guid: 14362776168b3b08bb24602ebd67ba4d, type: 3}
+        - {fileID: 8300000, guid: fe62aab7d653c64908e1b6245c0de662, type: 3}
+        - {fileID: 8300000, guid: fbd557b6b73ce8de22805373bb793215, type: 3}
+        - {fileID: 8300000, guid: 7907bbf7564f482a3d5bdb50676faf5c, type: 3}
+    - name: Bay Motors
+      host: 16
+      hostName: 
+      trade: 3
+      explore:
+        scene: An engine hangs open at Bay Motors. Santos looks like he has not slept.
+        opening: My key! I have been looking for it since Tuesday. Where was it?
+        askA: On the bar at The Velvet.
+        answerA: Of course. I went there to forget about the car. Tell Viktor I owe him one.
+        askB: Get some sleep, Santos.
+        answerB: When she runs, I sleep. She does not run yet.
+        leadsTo: 0
+        voices:
+        - {fileID: 8300000, guid: 42f982707d967f96798b934a8903cfcb, type: 3}
+        - {fileID: 8300000, guid: 12d617912742f84ac63eda1b0daeb0dd, type: 3}
+        - {fileID: 8300000, guid: 629d48632eea532f3df1f14d59d0f039, type: 3}
+        - {fileID: 8300000, guid: 89c4e059cdd61fce7c50080adea60515, type: 3}
+        - {fileID: 8300000, guid: 950e81b2290b11e89015729395b42bd4, type: 3}
+        - {fileID: 8300000, guid: 67a3a2395da2934a38791d88118315e9, type: 3}

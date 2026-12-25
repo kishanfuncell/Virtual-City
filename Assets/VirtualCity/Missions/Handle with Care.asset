@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbb675bff0328edb74e5d73d441bd0ca, type: 3}
+  m_Name: Handle with Care
+  m_EditorClassIdentifier: VirtualCity::VirtualCity.Mission
+  title: Handle with Care
+  brief: Three old film lamps, one van, and every bump could break them.
+  host: 1
+  reward: 35
+  difficulty: 2
+  poster: {fileID: 2800000, guid: 0494c9721662763b7cc912ab3d96efe0, type: 3}
+  spotOnMap: {x: 0, y: 0}
+  steps:
+  - kind: 0
+    goal: Go into the Star Cinema and see Mia
+    place: 1
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk:
+    - text: Half of the seats are still free. Mia waits in front of the screen.
+      voice: {fileID: 8300000, guid: 3f8c7ca516a5cd58be3e86d63902e243, type: 3}
+      who: 0
+    - text: The taxi driver! You drove me to my date by the pier, remember?
+      voice: {fileID: 8300000, guid: 6522e8e18bed10250106c2bb2096edf4, type: 3}
+      who: 2
+    - text: How did it go?
+      voice: {fileID: 8300000, guid: f1eb35ed8649b156bb7d9158e5ca9766, type: 3}
+      who: 1
+    - text: He bought me a cinema. But three film lamps have to reach their new homes tonight.
+      voice: {fileID: 8300000, guid: 953bf785d56d2050fdb762cb0f63c5fc, type: 3}
+      who: 2
+    - text: And they break easily.
+      voice: {fileID: 8300000, guid: c111e9e6610e5db50c35119d52e47886, type: 3}
+      who: 1
+    - text: They break if you look at them. Take a van, and drive like you carry eggs.
+      voice: {fileID: 8300000, guid: a7d0bcdb09f3b7137dc17dde7e6dfb76, type: 3}
+      who: 2
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 1
+    goal: Find a delivery van and take it
+    place: 0
+    car: 7
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk: []
+    call:
+      text: White vans pass here all night. The driver will understand. Maybe.
+      voice: {fileID: 8300000, guid: b2705ae7694f19a75d3e5c8c36fdf61b, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  - kind: 5
+    goal: Deliver the lamps without a crash
+    place: 0
+    car: -1
+    points:
+    - {x: -28, y: -67.4}
+    - {x: 67.4, y: -28}
+    - {x: 28, y: 67.4}
+    time: 230
+    fragile: 1
+    guest: 0
+    guestName: 
+    talk: []
+    call:
+      text: Slow in the corners, Jack. I can hear them shake from here!
+      voice: {fileID: 8300000, guid: 362a4388620006c3044f74019cb7f9f0, type: 3}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: All three lamps in one piece
+    failNote: 
+  - kind: 0
+    goal: Tell Mia the lamps are safe
+    place: 1
+    car: -1
+    points: []
+    time: 0
+    fragile: 0
+    guest: 0
+    guestName: 
+    talk:
+    - text: The first film of the night throws its light across the room.
+      voice: {fileID: 8300000, guid: 428f658263039c598d470b053b258c5d, type: 3}
+      who: 0
+    - text: Not one crack! You are wasted on fast cars.
+      voice: {fileID: 8300000, guid: 8fa24ff683fafad6c76df6cc4381fe7a, type: 3}
+      who: 2
+    - text: Don't tell anybody.
+      voice: {fileID: 8300000, guid: dd5782788ccdbd84917191f47573af3f, type: 3}
+      who: 1
+    - text: Sit down. The good part starts now.
+      voice: {fileID: 8300000, guid: 11e72146e814e7ce47cbd87c59bcfa93, type: 3}
+      who: 2
+    call:
+      text: 
+      voice: {fileID: 0}
+    goodbye:
+      text: 
+      voice: {fileID: 0}
+    doneNote: 
+    failNote: 
+  saveName: 59c0adc55875644b898d39daebe8ded6

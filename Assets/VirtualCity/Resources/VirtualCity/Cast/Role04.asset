@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4dc5222279676a7a3e3cf4dc3831b1c, type: 3}
+  m_Name: Role04
+  m_EditorClassIdentifier: VirtualCity::VirtualCity.TownActor
+  actor: {fileID: 697643184728819348, guid: 235f51628afe1873f835d5def83d0a55, type: 3}
+  second: {fileID: 0}
+  idle: {fileID: 7400000, guid: 5520b72249a651d0158416f7ed992f71, type: 2}
+  walk: {fileID: 7400000, guid: d7886c598aced8e8d57018444f4d795f, type: 2}

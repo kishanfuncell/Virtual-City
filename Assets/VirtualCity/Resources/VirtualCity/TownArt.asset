@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20c3633c2be19762e544ef56de8f79a9, type: 3}
+  m_Name: TownArt
+  m_EditorClassIdentifier: VirtualCity::VirtualCity.TownArt
+  portraits:
+  - {fileID: 2800000, guid: 6d76545091a02ea555b0a7f80e89cf6a, type: 3}
+  - {fileID: 2800000, guid: 7914a744b311274619bcf69f6226487f, type: 3}
+  - {fileID: 2800000, guid: 37e85f2fbec3068f5d3df3f158db1ad9, type: 3}
+  - {fileID: 2800000, guid: 8425761586a37c83a7c10a96c4a2276c, type: 3}
+  - {fileID: 2800000, guid: 4dd88659fe5ca838d7878ea0cc76bea7, type: 3}
+  - {fileID: 2800000, guid: cbb3c8feaf78db546552c0fb75cf2447, type: 3}
+  - {fileID: 2800000, guid: 69903da506084a86e99c5d7bcd9d2a5c, type: 3}
+  - {fileID: 2800000, guid: 7257a3648cd241ccff6ce6f23209b068, type: 3}
+  - {fileID: 2800000, guid: 60d51bd85b2dcb7cd5264d2867253cb7, type: 3}
+  - {fileID: 2800000, guid: 18c81b6b3bbefa4bfecdd5c1b9d5c0ec, type: 3}
+  - {fileID: 2800000, guid: 7958d1ee506bd955c4d24d620e1b4418, type: 3}
+  - {fileID: 2800000, guid: 9ce6341469ae98ee6c95f812367fcb68, type: 3}
+  - {fileID: 2800000, guid: 26220b07ff898bc2a307fb679db86193, type: 3}
+  - {fileID: 2800000, guid: af7c392177754e268658905d808551b6, type: 3}
+  - {fileID: 2800000, guid: 0ff7c8991913a1ad59a3e7d779263286, type: 3}
+  - {fileID: 2800000, guid: a8b438e4eefa02dd44eff837b4cb956d, type: 3}
+  - {fileID: 2800000, guid: 1d99d15e772c71df036c1cf907bda999, type: 3}
+  - {fileID: 2800000, guid: 67c5ff78674c14262be5bc3abce006eb, type: 3}
+  - {fileID: 2800000, guid: 2821360cb56b1242594879c780b4d845, type: 3}
+  - {fileID: 2800000, guid: 588a823a2bf03f4fb97f9b688e626ccb, type: 3}
+  - {fileID: 2800000, guid: 313b02376edb5a1a77bf02485ddbdded, type: 3}
+  - {fileID: 2800000, guid: 20c6db2da7b37f11df7d40b3e87e63b6, type: 3}
+  - {fileID: 2800000, guid: d5f39a87b24cc6f1e062b1666e3d2acd, type: 3}
+  - {fileID: 2800000, guid: 9f0de7744a69a850d390644471a5e9ef, type: 3}
+  - {fileID: 2800000, guid: 243b109c33647f2e1a38fdc331ef152e, type: 3}
+  - {fileID: 2800000, guid: 4a016ea40fa9ecda2ff88439d4424a96, type: 3}
+  - {fileID: 2800000, guid: d1a0aa713065ef34e9d7f8c1bbc1597b, type: 3}
+  - {fileID: 2800000, guid: ac26ec02f5b2d536abf143d2192fc18b, type: 3}
+  - {fileID: 2800000, guid: 1b1cb0ef14e26327a7a55c8ae40a48db, type: 3}
+  - {fileID: 2800000, guid: de8309e8de012c9f5dd7b5a4903130c9, type: 3}
+  - {fileID: 2800000, guid: bb0a8a0e9e394b977f65e5b198f7f5e4, type: 3}
+  - {fileID: 2800000, guid: e871b5af5c314d56b80047a29d862011, type: 3}
+  - {fileID: 2800000, guid: bda3372b1d9c1e4270493afd7fba9dd4, type: 3}
+  - {fileID: 2800000, guid: 99339c1593a5195c3d8592fbe45069b0, type: 3}
+  - {fileID: 2800000, guid: 7d088035172af79c02330fb278f46e30, type: 3}
+  - {fileID: 2800000, guid: e63a1be7eebfea475660b0ed186e031e, type: 3}
+  - {fileID: 2800000, guid: 3ec62fabb56773e7e6b403baaa7797d8, type: 3}
+  - {fileID: 2800000, guid: d3232562f08edfd9318c31fbec6b836c, type: 3}
+  - {fileID: 2800000, guid: 72a9ae16778cd1e139c6f18a1ff07618, type: 3}
+  - {fileID: 2800000, guid: 077e3a20394f2c49108fad3e0714cb08, type: 3}
+  coin: {fileID: 2800000, guid: 437c98c6da8c3b8849fef3872adc5eaf, type: 3}
+  type: {fileID: 12800000, guid: 1eb55afc67650a0886f4064001f8e289, type: 3}
+  alternateJack: {fileID: 2800000, guid: 8c066afec298b97d30e6055a5786e6a3, type: 3}
+  back: {fileID: 21300000, guid: e9198363f3ccb5bf0c8d97f608547732, type: 3}
+  tile: {fileID: 21300000, guid: dfca295e0292f94c994f851d72c39bc1, type: 3}
+  panel: {fileID: 21300000, guid: 2eb9428a163cc834a55fcf725900e890, type: 3}
+  well: {fileID: 21300000, guid: ecf97093fb35a7f4abcb283c47e22ace, type: 3}
+  goldBar: {fileID: 21300000, guid: 0c28258e1f93da3230077c439ecb5e49, type: 3}
+  orangeBar: {fileID: 21300000, guid: 8830eecba62b8084269672420c59c6b0, type: 3}
+  green: {fileID: 21300000, guid: 23d02dc1baca02c63c35ebdce31b7308, type: 3}
+  yellow: {fileID: 21300000, guid: 42f637a9221471578faa87a8e220aaf7, type: 3}
+  lockSign: {fileID: 21300000, guid: 66f3711efeb2c0b997207c48d7dbf140, type: 3}
+  tick: {fileID: 21300000, guid: fb25c342ec853ef285510565962211c5, type: 3}
+  star: {fileID: 21300000, guid: e73a14512e9a6f34f73abc6715cd79d1, type: 3}
+  starOff: {fileID: 21300000, guid: 17b18c1eaa2f59c17d40ccccd2125477, type: 3}
+  glow: {fileID: 21300000, guid: 2b7e9967ef573cde11441f7b2ad4acda, type: 3}
+  plate: {fileID: 21300000, guid: e2f4cb5444aaece8a95bd5a6e340388b, type: 3}
+  pill: {fileID: 21300000, guid: 4f0cfbc399dfc775677c37006b3fe42c, type: 3}

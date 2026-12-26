@@ -54,6 +54,7 @@ City.Closed += () => { };                                   // show your own scr
 - **Screen:** portrait. It keeps clear of notches.
 - **Colour space:** Linear. Made with the Universal Render Pipeline. The shaders are plain ones without pipeline code, and the city was also played in a project with the Built-in Render Pipeline.
 - **Cyan letters or shapes** for a moment when you play it in the Editor for the first time: Unity is still compiling the shaders. It is over after the first run and does not happen in a build. To avoid it, switch off **Project Settings > Editor > Asynchronous Shader Compilation**.
+- **Skin weights:** with fewer than four bones per vertex, as in the lower quality levels, arms show through sleeves. So the city sets `QualitySettings.skinWeights` to four bones while it is open, and puts your value back when it closes.
 - **Audio Listener:** the city uses the one in your scene.
 - While the city covers the screen, switch your own cameras and heavy screens off. `DemoHome.cs` shows how.
 

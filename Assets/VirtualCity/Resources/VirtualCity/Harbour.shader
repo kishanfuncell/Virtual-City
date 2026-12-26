@@ -9,6 +9,7 @@ Shader "VirtualCity/Harbour" {
    #pragma target 3.0
    #pragma multi_compile_instancing
    #include "UnityCG.cginc"
+   #include "TownSpace.cginc"
    float4 _Centre;
    // Set by TownWorld for the town as a whole: 1 at night. The beam is that of Jack's headlights.
    float _TownNight;
@@ -24,7 +25,7 @@ Shader "VirtualCity/Harbour" {
    Pixel vert(V v){
     Pixel o;
     UNITY_SETUP_INSTANCE_ID(v);
-    o.pos=UnityObjectToClipPos(v.pos);
+    o.pos=ToScreen(FromEye(v.pos));
     o.p=mul(unity_ObjectToWorld,v.pos).xyz-_Centre.xyz;
     o.normal=UnityObjectToWorldNormal(v.normal);
     o.color=v.color;

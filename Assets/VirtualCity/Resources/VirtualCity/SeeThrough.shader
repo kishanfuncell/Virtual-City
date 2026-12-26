@@ -12,6 +12,7 @@ Shader "VirtualCity/SeeThrough" {
    #pragma vertex vert
    #pragma fragment frag
    #include "UnityCG.cginc"
+   #include "TownSpace.cginc"
    sampler2D _MainTex;
    float4 _MainTex_ST;
    half4 _Tint;
@@ -19,7 +20,7 @@ Shader "VirtualCity/SeeThrough" {
    struct Pixel {float4 pos:SV_POSITION;float2 uv:TEXCOORD0;half3 normal:TEXCOORD1;};
    Pixel vert(appdata_base v){
     Pixel o;
-    o.pos=UnityObjectToClipPos(v.vertex);
+    float3 at=FromEye(v.vertex);o.pos=ToScreen(at-normalize(at)*.002);   // short hair lies on the skin like paint: two millimetres nearer
     o.normal=UnityObjectToWorldNormal(v.normal);
     o.uv=TRANSFORM_TEX(v.texcoord,_MainTex);
     return o;

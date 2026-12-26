@@ -12,7 +12,6 @@ namespace VirtualCity
         RectTransform controls,strip,thumb,mapCar,talkButton,driveButton,panel;
         Text hint,location,driveLabel,talkLabel;
         Vector2 stick;
-        bool gas,braking;
         int pin=-1,line,choice,stickPointer;
         float noteUntil;
         string note;
@@ -31,7 +30,7 @@ namespace VirtualCity
         }
         void ResetInput()
         {
-            stick=Vector2.zero;gas=braking=honking=false;stickPointer=wheelPointer=int.MinValue;wheelTurn=arrow=0;thumbs.Clear();
+            stick=Vector2.zero;honking=false;stickPointer=int.MinValue;wheelTurn=stood=0;steer.Clear();pedal.Clear();
             if(port){port.Move=port.Look=Vector2.zero;port.Brake=port.Sprint=false;port.Horn(false);}
         }
         void OnApplicationFocus(bool focused){if(!focused)ResetInput();}
@@ -46,7 +45,10 @@ namespace VirtualCity
         }
         void DrawExplore()
         {
-            ResetInput();Clear(page);Clear(stage);
+            // A goal is reached or the view changes on the road: fingers on the arrows stay in charge.
+            if(port.Driving&&!port.InTransit&&!port.Serving&&!mapOpen&&!closing&&!pausing&&steer.less){honking=false;steer.Adopt();pedal.Adopt();}
+            else ResetInput();
+            Clear(page);Clear(stage);
             page=RectAt(root,"Explore Mercer",0,0,720,h);
             if(port.Talking>=0){OpenStory();DrawConversation();return;}
             if(mapOpen){DrawMap();return;}
@@ -74,7 +76,7 @@ namespace VirtualCity
             talkButton=driveButton=null;
             if(port.Driving)DrawDriving();
             else{
-                var basePad=Box(controls,37,h-266,204,204,"111b34ad",102);basePad.name="Steer";
+                var basePad=Box(controls,479,h-266,204,204,"111b34ad",102);basePad.name="Steer";
                 Box(basePad,5,5,194,194,"ffffff28",97);
                 thumb=Box(basePad,65,65,74,74,"fff8eaea",37);
                 void Aim(PointerEventData e){
@@ -86,12 +88,12 @@ namespace VirtualCity
                 Bind(basePad,EventTriggerType.PointerDown,e=>{stickPointer=e.pointerId;Aim(e);});
                 Bind(basePad,EventTriggerType.Drag,Aim);
                 Bind(basePad,EventTriggerType.PointerUp,e=>{if(stickPointer==e.pointerId){stick=Vector2.zero;stickPointer=int.MinValue;}});
-                talkButton=Btn(controls,"Talk",492,h-160,200,94,Act);talkLabel=talkButton.GetComponentInChildren<Text>();
-                driveButton=Btn(controls,"Drive",492,h-270,200,89,Ride,Mint);driveLabel=driveButton.GetComponentInChildren<Text>();
+                talkButton=Btn(controls,"Talk",20,h-160,178,94,Act);talkLabel=talkButton.GetComponentInChildren<Text>();
+                driveButton=Btn(controls,"Drive",20,h-270,178,89,Ride,Mint);driveLabel=driveButton.GetComponentInChildren<Text>();
             }
-            strip=Box(controls,145,h-(port.Cockpit?HubUp+350:port.Driving?392:331),port.Driving?370:430,57,"10182bdc",26);
-            if(port.Driving)strip.anchoredPosition=new Vector2(205,strip.anchoredPosition.y);
-            hint=Label(strip,"",12,0,strip.sizeDelta.x-24,56,25);
+            // At the wheel it is a word now and then: under the car, or high on the windscreen.
+            strip=port.Cockpit?Box(controls,20,h-HubUp-350,370,57,"10182bdc",26):port.Driving?Box(controls,188,h-404,356,57,"10182bdc",26):Box(controls,145,h-331,430,57,"10182bdc",26);
+            hint=Label(strip,"",8,0,strip.sizeDelta.x-16,56,port.Driving?23:25);
             RefreshExplore();
             DrawResult();
         }
@@ -105,7 +107,7 @@ namespace VirtualCity
         }
         void Edges(float dt)
         {
-            shut=Mathf.MoveTowards(shut,port.InTransit||port.Serving?1:0,dt*1.9f);
+            shut=Mathf.MoveTowards(shut,port.InTransit||port.Serving?1:0,dt*3.4f);
             if(!lid)return;
             lid.sizeDelta=sill.sizeDelta=new Vector2(lid.sizeDelta.x,Mathf.SmoothStep(0,1,shut)*Full.height*.075f);
         }
@@ -141,7 +143,7 @@ namespace VirtualCity
         }
         void Switch(){port.ToggleView();DrawExplore();}
         void Ride(){
-            ResetInput();backing=false;note=port.UseCar();noteUntil=note==null?0:Time.unscaledTime+2;
+            ResetInput();note=port.UseCar();noteUntil=note==null?0:Time.unscaledTime+2;
             DrawExplore();
         }
         // The button on the right: through a door, or a word with whoever lives behind it.
@@ -208,13 +210,9 @@ namespace VirtualCity
             }
             if(port.Talking<0){
                 var key=new Vector2(Axis(KeyCode.D,KeyCode.A),Axis(KeyCode.W,KeyCode.S));
-                if(port.Driving){
-                    if(key.y!=0)backing=key.y<0;
-                    keySteer=key.x;
-                    port.Move=new Vector2(Mathf.Clamp(wheelTurn/Lock,-1,1),gas||key.y!=0?backing?-1:1:0);
-                }else port.Move=Vector2.ClampMagnitude(stick*1.6f+key,1);
+                if(port.Driving){keySteer=key.x;steer.Follow();pedal.Follow();GoByArrows(key.y,dt);}
+                else port.Move=Vector2.ClampMagnitude(stick*1.6f+key,1);
                 port.Sprint=stick.magnitude>.88f||Keys.Held(KeyCode.LeftShift);
-                port.Brake=braking||Keys.Held(KeyCode.Space);
                 port.Look+=new Vector2(Axis(KeyCode.RightArrow,KeyCode.LeftArrow),Axis(KeyCode.UpArrow,KeyCode.DownArrow))*Time.unscaledDeltaTime*95;
             }
             port.TickPort(dt);

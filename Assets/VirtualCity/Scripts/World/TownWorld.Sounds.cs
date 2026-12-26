@@ -6,11 +6,10 @@ namespace VirtualCity
     // the foot comes down, the latch, the stop and the slam when the door gets there.
     public sealed partial class TownWorld
     {
-        AudioSource street;
+        AudioSource street,creak;
         AudioClip[] steps,strides;
         AudioClip latch,swing,stop,shut,cushion;
         int lastStep=-1;
-        bool effects;
         readonly float[] ahead=new float[2];
         readonly bool[] reaching=new bool[2];
         float sinceStep,walked;
@@ -25,13 +24,17 @@ namespace VirtualCity
             latch=Clip("latch");swing=Clip("swing");stop=Clip("stop");shut=Clip("shut");cushion=Clip("seat");
             street=gameObject.AddComponent<AudioSource>();
             street.playOnAwake=false;street.spatialBlend=0;
+            creak=gameObject.AddComponent<AudioSource>();
+            creak.playOnAwake=false;creak.spatialBlend=0;creak.clip=swing;creak.pitch=1.25f;
         }
         void Sound(AudioClip clip,float volume)
         {
             BindSounds();
-            effects=City.Host.EffectsOn;
-            if(clip && effects)street.PlayOneShot(clip,volume);
+            if(clip && City.Host.EffectsOn)street.PlayOneShot(clip,volume);
         }
+        // The hinge is heard while the door moves, and not a moment longer.
+        void Creak(float volume){BindSounds();if(City.Host.EffectsOn){creak.volume=volume;creak.Play();}}
+        void Clunk(AudioClip clip,float volume){Sound(clip,volume);creak.Stop();}
         void Step(bool hard,float volume)
         {
             BindSounds();
@@ -80,18 +83,18 @@ namespace VirtualCity
             const float End=TransferTime;
             if(!leaving){
                 if(Passed(.45f))Sound(latch,.62f);
-                if(Passed(.66f))Sound(swing,.50f);
-                if(Passed(1.97f))Sound(stop,.40f);
+                if(Passed(.66f))Creak(.50f);
+                if(Passed(1.97f))Clunk(stop,.40f);
                 if(Passed(End-2.72f))Sound(cushion,.42f);
-                if(Passed(End-1.36f))Sound(swing,.34f);
-                if(Passed(End-.55f))Sound(shut,.68f);
+                if(Passed(End-1.36f))Creak(.34f);
+                if(Passed(End-.55f))Clunk(shut,.68f);
             }else{
                 if(Passed(End-.40f))Sound(latch,.55f);
-                if(Passed(End-.52f))Sound(swing,.42f);
-                if(Passed(End-1.30f))Sound(stop,.36f);
+                if(Passed(End-.52f))Creak(.42f);
+                if(Passed(End-1.30f))Clunk(stop,.36f);
                 if(Passed(End-2.15f))Sound(cushion,.34f);
-                if(Passed(1.80f))Sound(swing,.40f);
-                if(Passed(.59f))Sound(shut,.68f);
+                if(Passed(1.80f))Creak(.40f);
+                if(Passed(.59f))Clunk(shut,.68f);
             }
         }
     }

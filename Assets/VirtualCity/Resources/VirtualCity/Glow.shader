@@ -9,10 +9,11 @@ Shader "VirtualCity/Glow" {
    #pragma vertex vert
    #pragma fragment frag
    #include "UnityCG.cginc"
+   #include "TownSpace.cginc"
    half4 _Tone;
    struct V {float4 pos:POSITION;half4 color:COLOR;};
    struct Pixel {float4 pos:SV_POSITION;half2 up:TEXCOORD0;};
-   Pixel vert(V v){Pixel o;o.pos=UnityObjectToClipPos(v.pos);o.up=half2(v.pos.y,atan2(v.pos.z,v.pos.x));return o;}
+   Pixel vert(V v){Pixel o;o.pos=ToScreen(FromEye(v.pos));o.up=half2(v.pos.y,atan2(v.pos.z,v.pos.x));return o;}
    half4 frag(Pixel i):SV_Target{
     half rise=1-i.up.x;
     // A bright foot, then bands that climb and fade.

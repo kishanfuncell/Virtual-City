@@ -9,9 +9,10 @@ Shader "VirtualCity/SoftShade" {
    #pragma vertex vert
    #pragma fragment frag
    #include "UnityCG.cginc"
+   #include "TownSpace.cginc"
    float _Core,_Depth;
    struct Pix{float4 pos:SV_POSITION;float2 p:TEXCOORD0;};
-   Pix vert(appdata_base v){Pix o;o.pos=UnityObjectToClipPos(v.vertex);o.p=v.vertex.xz;return o;}
+   Pix vert(appdata_base v){Pix o;o.pos=ToScreen(FromEye(v.vertex));o.p=v.vertex.xz;return o;}
    half4 frag(Pix i):SV_Target{
     float r=length(max(abs(i.p)-_Core,0))/(1-_Core);
     float a=1-smoothstep(0,1,r);

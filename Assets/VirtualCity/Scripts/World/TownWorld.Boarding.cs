@@ -20,7 +20,6 @@ namespace VirtualCity
             return Board(Driving?driven:closest);
         }
         // From wherever they are to their door, round the nearer end of the car.
-        const float Jog=3.4f,Stroll=1.66f;
         bool FindDoor(Coupe car,Vector3 from)
         {
             var t=car.body.transform;var p=t.InverseTransformPoint(Over(t,from));
@@ -68,14 +67,16 @@ namespace VirtualCity
             if(Driving && Kph>3)return "Brake to a stop first";
             var trouble=MakeRoom(car,Driving,walker.transform.position);
             if(trouble!=null)return trouble;
-            approach=leaving?0:wayLength/(seizing?Jog:Stroll);
+            // He runs to the door; a step or two he walks.
+            runs=wayLength>1.3f && clips.run;dash=runs?Mathf.Lerp(3.3f,RunSpeed,Mathf.InverseLerp(1.3f,5,wayLength)):2.3f;
+            approach=leaving?0:wayLength/dash;
             leftSteps[3].to=seizing?1.5f:1.58f;
             walker.enabled=false;
             jack.root.gameObject.SetActive(true);
             // From his own eyes on foot, and back to them, it is a cut: the way would lead through his body.
-            if(!leaving){if(!FirstPerson)HoldShot(car,1.2f);}
-            else if(FirstPerson)HoldShot(car,1.5f,Sill,1);
-            else HoldShot(car,1.7f,Corner);
+            if(!leaving){if(!FirstPerson)HoldShot(car,.8f);}
+            else if(FirstPerson)HoldShot(car,.9f,Sill,1);
+            else HoldShot(car,1,Corner);
             OpenDoorShot();
             // Whoever stands right behind backs off a little: the camera is to see this car, not the roof of the next one.
             float tail=meshes[car.kind.body].bounds.min.z;
@@ -102,8 +103,12 @@ namespace VirtualCity
                 if(passer!=null && !outward)continue;
                 if(passer!=null && passer.stood>0)TurnBack(passer);
                 if(passer!=null)return "Somebody is at the door";
-                // A driver who stands there backs off.
-                foreach(var o in drivers)if(o.car.body==blockers[i].attachedRigidbody){o.asked=true;return "Wait • that driver makes room";}
+                // A driver who stands there backs off. If it is his tail that is in the way, he drives on.
+                foreach(var o in drivers)if(o.car.body==blockers[i].attachedRigidbody){
+                    var his=o.car.body.transform;
+                    if(his.InverseTransformPoint(t.TransformPoint(-1.5f,0,0)).z>(o.car.front+o.car.tail)/2)o.asked=true;else o.rest=0;
+                    return "Wait • that driver makes room";
+                }
                 return "Door blocked • move clear first";
             }
             waiting=kerb+Vector3.up*.022f;
@@ -156,22 +161,25 @@ namespace VirtualCity
             calf.rotation=Quaternion.FromToRotation(foot.position-calf.position,thigh.position+v-calf.position)*calf.rotation;
             foot.rotation=rotation;
         }
+        // In and out he is twice as quick as in the clip he does it with. The way to the door is at his own pace.
+        const float Quick=2;
+        float dash;bool runs;
         void Transfer(float dt)
         {
-            elapsed+=dt;
+            elapsed+=elapsed<approach?dt:dt*Quick;
             var t=boarding.body.transform;
             float s=elapsed-approach;
             if(s<0){
-                float speed=seizing?Jog:Stroll;
-                walker.transform.position=Along(elapsed*speed,out var dir);
+                walker.transform.position=Along(elapsed*dash,out var dir);
                 if(dir.sqrMagnitude>.01f)walker.transform.rotation=Quaternion.RotateTowards(walker.transform.rotation,
-                    elapsed>approach-(seizing?.2f:.3f)?t.rotation*Quaternion.Euler(0,42,0):Quaternion.LookRotation(dir),dt*560);
-                jack.clip=seizing && clips.run?clips.run:playerRole.walk;Sample(jack);
-                Footfalls(dt,speed*dt,seizing);
+                    elapsed>approach-.18f?t.rotation*Quaternion.Euler(0,42,0):Quaternion.LookRotation(dir),dt*760);
+                if(runs)Stride(clips.run,Mathf.Max(.85f,dash/RunSpeed),dt);else Stride(playerRole.walk,dash/WalkSpeed,dt);
+                Footfalls(dt,dash*dt,runs);
                 lastOuter=outerNow=s;
                 return;
             }
             // The driver comes out while Jack stands at the open door; his own steps wait.
+            dt*=Quick;
             if(!planned){PlanSteps();planned=true;lastOuter=-dt;}
             if(seizing && s>Pause){
                 float before=tug;
@@ -182,9 +190,9 @@ namespace VirtualCity
             Doorway(s,dt);
             if(s<TransferTime)return;
             boarding.body.isKinematic=false;boarding.idle=0;
-            if(leaving){if(!FirstPerson)HoldShot(boarding,1.1f);}
-            else if(FirstPerson)HoldShot(boarding,1.5f,Sill,-1);
-            else HoldShot(boarding,1.6f,Corner);
+            if(leaving){if(!FirstPerson)HoldShot(boarding,.8f);}
+            else if(FirstPerson)HoldShot(boarding,.9f,Sill,-1);
+            else HoldShot(boarding,1.1f,Corner);
             if(seizing){boarding.body.gameObject.layer=Layer;cars.Add(boarding);closest=boarding;seizing=false;}
             if(leaving){
                 RestoreShadow();

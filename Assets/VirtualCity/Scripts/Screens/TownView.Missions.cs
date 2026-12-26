@@ -122,9 +122,9 @@ namespace VirtualCity
             "Walk up to any car in the street and tap Take car.",
             "Tap the round map to see the whole city.",
             "Push the stick all the way to run.",
-            "Press the middle of the wheel to use the horn.",
+            "Steer with one thumb: slide it from LEFT to RIGHT.",
             "Follow the yellow line on the map to the next stop.",
-            "Pull the lever to R to drive backwards."
+            "Hold DOWN to brake. Keep holding it to drive backwards."
         };
         IEnumerator Load(int i)
         {

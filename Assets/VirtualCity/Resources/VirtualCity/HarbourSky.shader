@@ -8,9 +8,10 @@ Shader "VirtualCity/HarbourSky" {
   #pragma fragment frag
   #pragma target 3.0
   #include "UnityCG.cginc"
+  #include "TownSpace.cginc"
   struct Pix{float4 pos:SV_POSITION;float3 dir:TEXCOORD0;};
   Pix vert(appdata_base v){
-   Pix o;o.pos=UnityObjectToClipPos(v.vertex);o.dir=mul(unity_ObjectToWorld,v.vertex).xyz-_WorldSpaceCameraPos;return o;
+   Pix o;o.dir=FromEye(v.vertex);o.pos=ToScreen(o.dir);return o;
   }
   float _TownNight;
   float hash(float2 p){p=frac(p*float2(.1031,.1030));p+=dot(p,p.yx+33.33);return frac((p.x+p.y)*p.x*7.13);}

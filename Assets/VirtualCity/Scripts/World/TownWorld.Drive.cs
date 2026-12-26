@@ -157,7 +157,7 @@ namespace VirtualCity
                     else if(Mathf.Abs(Move.y)>.03f){
                         if(v*Move.y<-.4f)push=Move.y*4600;
                         else push+=Move.y*2600*Mathf.Clamp01((Move.y>0?18-v:6+v)*.4f);
-                    }else if(Mathf.Abs(along)<1)push=-along*610;
+                    }else push-=Mathf.Clamp(along,-1,1)*(along<0?1700:610);     // no thumb on UP or DOWN: the motor holds it back
                     var grip=Vector2.ClampMagnitude(new Vector2(push,-Vector3.Dot(vel,side)*3400),load*1.08f);
                     b.AddForceAtPosition(hit.normal*load,hit.point);
                     b.AddForceAtPosition(fwd*grip.x+side*grip.y,hit.point+hit.normal*.16f);

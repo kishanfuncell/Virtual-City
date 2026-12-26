@@ -13,6 +13,7 @@ Shader "VirtualCity/StoryLight" {
    #pragma vertex vert
    #pragma fragment frag
    #include "UnityCG.cginc"
+   #include "TownSpace.cginc"
    sampler2D _MainTex;
    float4 _MainTex_ST;
    half4 _Tint;
@@ -22,7 +23,7 @@ Shader "VirtualCity/StoryLight" {
    struct Pixel {float4 pos:SV_POSITION;float2 uv:TEXCOORD0;half3 normal:TEXCOORD1;};
    Pixel vert(appdata_base v){
     Pixel o;
-    o.pos=UnityObjectToClipPos(v.vertex);
+    o.pos=ToScreen(FromEye(v.vertex));
     o.normal=UnityObjectToWorldNormal(v.normal);
     o.uv=TRANSFORM_TEX(v.texcoord,_MainTex);
     return o;

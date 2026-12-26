@@ -11,6 +11,7 @@ Shader "VirtualCity/Room" {
    #pragma fragment frag
    #pragma target 3.0
    #include "UnityCG.cginc"
+   #include "TownSpace.cginc"
    float _Dim,_Shift;
    // Round the grey axis, so that light and dark stay what they are.
    float3 turn(float3 c){
@@ -24,7 +25,7 @@ Shader "VirtualCity/Room" {
    struct Pixel {float4 pos:SV_POSITION;float3 p:TEXCOORD0;half4 color:COLOR;float3 normal:TEXCOORD1;float3 view:TEXCOORD2;};
    Pixel vert(V v){
     Pixel o;
-    o.pos=UnityObjectToClipPos(v.pos);
+    o.pos=ToScreen(FromEye(v.pos));
     o.p=v.pos.xyz;
     o.normal=v.normal;
     o.color=v.color;

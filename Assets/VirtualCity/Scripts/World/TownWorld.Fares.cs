@@ -21,7 +21,7 @@ namespace VirtualCity
             public Quaternion[] before;
         }
         Passenger fare,former;                  // former: paid, and walking away
-        const float Brisk=1.3f,Amble=1.55f;
+        const float Hurry=1.9f,Amble=1.55f;     // to the car, and home
         // Somebody is getting in or out: the car stands and the camera watches.
         internal bool Serving=>fare!=null&&(fare.at==Trip.Comes||fare.at==Trip.Goes);
         internal bool Aboard=>fare!=null&&fare.at==Trip.Rides;
@@ -73,7 +73,7 @@ namespace VirtualCity
             if(fare==null||!Driving||InTransit||driven.side==null)return null;
             now=fare.who;
             var trouble=MakeRoom(driven,false,fare.who.place.position);
-            if(trouble==null)approach=wayLength/Amble;
+            if(trouble==null)approach=wayLength/Hurry;
             now=me;
             if(trouble!=null)return "Pull forward a little, the door needs room";
             fare.car=driven;fare.shape.enabled=false;
@@ -200,19 +200,19 @@ namespace VirtualCity
         {
             var place=now.place;var t=boarding.body.transform;
             elapsed+=dt;
-            float s=(elapsed-approach)*Brisk;
+            float s=(elapsed-approach)*Quick;
             if(s<0){
-                place.position=Along(elapsed*Amble,out var ahead);
+                place.position=Along(elapsed*Hurry,out var ahead);
                 if(elapsed>approach-.3f)place.rotation=Quaternion.RotateTowards(place.rotation,t.rotation*Quaternion.Euler(0,-42,0),dt*420);
                 else Turn(place,ahead,dt*2);
-                Ease(p,now.walk,Amble/1.36f,dt);
+                Ease(p,now.walk,Hurry/1.36f,dt);
                 return;
             }
             if(!planned){
                 if(!leaving)Cross();
                 PlanSteps();planned=true;lastOuter=-dt;
             }
-            Doorway(Mathf.Min(s,TransferTime),dt*Brisk);Cross();
+            Doorway(Mathf.Min(s,TransferTime),dt*Quick);Cross();
             if(s<TransferTime)return;
             var car=boarding;
             if(leaving){

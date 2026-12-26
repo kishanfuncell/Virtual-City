@@ -8,10 +8,11 @@ Shader "VirtualCity/Windscreen" {
    #pragma vertex vert
    #pragma fragment frag
    #include "UnityCG.cginc"
+   #include "TownSpace.cginc"
    struct Pixel {float4 pos:SV_POSITION;float3 dir:TEXCOORD0;half3 normal:TEXCOORD1;};
    Pixel vert(appdata_base v){
-    Pixel o;o.pos=UnityObjectToClipPos(v.vertex);
-    o.dir=_WorldSpaceCameraPos-mul(unity_ObjectToWorld,v.vertex).xyz;
+    Pixel o;float3 at=FromEye(v.vertex);o.pos=ToScreen(at);
+    o.dir=-at;
     o.normal=UnityObjectToWorldNormal(v.normal);return o;
    }
    // Light tint, brighter towards the edges where the sky mirrors in it.

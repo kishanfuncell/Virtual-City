@@ -18,6 +18,7 @@ namespace VirtualCity
         class Figure
         {
             public Transform root, rig, hips;
+            public TownPose pose;
             public AnimationClip clip;
 
             public float stepRate, crown=1.8f;
@@ -65,6 +66,7 @@ namespace VirtualCity
                 behaviour.enabled=false;
                 if(behaviour is MonoBehaviour)Destroy(behaviour);
             }
+            f.pose=actor.AddComponent<TownPose>();
             foreach(var c in actor.GetComponentsInChildren<Collider>(true))c.enabled=false;
             foreach(var body in actor.GetComponentsInChildren<Rigidbody>(true))body.isKinematic=true;
             foreach(var r in actor.GetComponentsInChildren<Renderer>(true)){
@@ -90,7 +92,7 @@ namespace VirtualCity
         void Sample(Figure f)
         {
             f.rig.localPosition=Vector3.zero;
-            f.clip.SampleAnimation(f.rig.gameObject,Mathf.Repeat(clock*f.stepRate+f.phase,f.clip.length));
+            f.pose.At(f.clip,Mathf.Repeat(clock*f.stepRate+f.phase,f.clip.length));
             if(f.hips){
                 var pelvis=f.root.InverseTransformPoint(f.hips.position);
                 f.rig.localPosition+=new Vector3(-pelvis.x,0,-pelvis.z);
@@ -102,6 +104,7 @@ namespace VirtualCity
         void OnDestroy()
         {
             if(view)Release();
+            if(thrift!=0&&QualitySettings.GetQualityLevel()==thriftLevel)QualitySettings.skinWeights=thrift;
             foreach(var m in meshes.Values)Destroy(m);
             if(paint)Destroy(paint);
             if(glass)Destroy(glass);

@@ -1,32 +1,59 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
 namespace VirtualCity
 {
-    // At the wheel: a steering wheel turned with the thumb takes the place of the walking
-    // stick, with a horn in its hub, two pedals, a D/R lever and a speedometer. From the driver's
-    // seat two arrows steer; the car's own wheel and dials show what the drawn ones do.
+    // At the wheel: LEFT and RIGHT under one thumb, UP and DOWN under the other, with a horn and a speedometer.
+    // From the driver's seat the car's own dials show the speed, and its hub is the horn.
     public sealed partial class TownView
     {
-        // Cells of Tools/Township/drive_ui.py, pixels from the top left of a 1024 sheet.
-        static readonly Rect WheelCell=new(0,0,512,512),DialCell=new(512,0,320,320),NeedleCell=new(840,0,40,260),
-            GasCell=new(0,520,200,400),BrakeCell=new(210,520,240,270),GateCell=new(470,520,150,270),KnobCell=new(640,520,120,120),
-            LeaveCell=new(470,800,150,150),RightCell=new(630,800,150,150),LookCell=new(790,800,150,150),KeyCell=new(800,520,150,150),ArrowCell=new(220,798,224,224);
-        const float FullLock=112,DialTop=80;
+        // Cells of Resources/VirtualCity/DriveUI.png, pixels from the top left of the sheet.
+        static readonly Rect LeftCell=new(0,0,224,224),RightCell=new(232,0,224,224),UpCell=new(464,0,224,224),DownCell=new(696,0,224,224),
+            NeedleCell=new(952,0,40,260),DialCell=new(0,232,320,320),
+            HornCell=new(328,280,150,150),LeaveCell=new(486,280,150,150),ResetCell=new(644,280,150,150),LookCell=new(802,280,150,150);
+        const float SheetWide=1024,SheetTall=552,DialTop=80;
         static Texture2D driveArt;
-        RectTransform wheelArt,needle,knob,gasArt,brakeArt,leaveArt,grip,leftArt,rightArt;
-        Text speedText,gearText;
-        float knobTop,wheelTurn,lastTouch,needleAt,asked,askedFor;
-        int wheelPointer=int.MinValue,arrow;     // arrow: -1 left, 1 right
-        readonly System.Collections.Generic.List<(int finger,int way)> thumbs=new();  // on the arrows, the newest last and in charge
-        bool backing,honking;
+        readonly Pair steer=new(),pedal=new();      // -1 is LEFT and DOWN, 1 is RIGHT and UP
+        RectTransform needle,leaveArt,hub;
+        Text speedText;
+        float wheelTurn,needleAt,asked,askedFor,keySteer,wanted,stood;     // wheelTurn: -1 full left, 1 full right
+        bool honking;
 
+        // Two arrows for one thumb, which may slide from one to the other. The newest finger on them is in charge.
+        sealed class Pair
+        {
+            struct Finger{public int id,way;public bool adopted;}
+            readonly List<Finger> fingers=new();
+            public RectTransform less,more;
+            public Func<Vector2,int> Side;
+            public int Way=>fingers.Count>0?fingers[^1].way:0;
+            public void Touch(PointerEventData e,bool down)
+            {
+                int i=fingers.FindIndex(f=>f.id==e.pointerId);
+                var f=new Finger{id=e.pointerId,way=Side(e.position)};
+                if(i>=0)fingers[i]=f;else if(down)fingers.Add(f);
+            }
+            public void Lift(PointerEventData e)=>fingers.RemoveAll(f=>f.id==e.pointerId);
+            public void Clear()=>fingers.Clear();
+            // The page is drawn anew under the fingers. Unity tells the new arrows nothing about them, so the screen itself is asked.
+            public void Adopt(){for(int i=0;i<fingers.Count;i++){var f=fingers[i];f.adopted=true;fingers[i]=f;}}
+            public void Follow()
+            {
+                for(int i=fingers.Count-1;i>=0;i--){
+                    var f=fingers[i];if(!f.adopted)continue;
+                    if(!Keys.Finger(f.id,out var at)){fingers.RemoveAt(i);continue;}
+                    f.way=Side(at);fingers[i]=f;
+                }
+            }
+        }
         static RectTransform DrivePart(Transform p,Rect cell,float x,float y,float w,float height)
         {
             if(!driveArt)driveArt=Resources.Load<Texture2D>("VirtualCity/DriveUI");
             var img=Picture(p,driveArt,x,y,w,height);
-            img.uvRect=new Rect(cell.x/1024,1-(cell.y+cell.height)/1024,cell.width/1024,cell.height/1024);
+            img.uvRect=new Rect(cell.x/SheetWide,1-(cell.y+cell.height)/SheetTall,cell.width/SheetWide,cell.height/SheetTall);
             return img.rectTransform;
         }
         static void Pivot(RectTransform r,float px,float py)
@@ -34,111 +61,75 @@ namespace VirtualCity
             var size=r.sizeDelta;var was=r.pivot;r.pivot=new Vector2(px,py);
             r.anchoredPosition+=new Vector2((px-was.x)*size.x,(py-was.y)*size.y);
         }
-        void Hold(string name,RectTransform art,float x,float y,float w,float height,System.Action<bool> held)
+        RectTransform Hold(string name,float x,float y,float w,float height,Action<bool> held)
         {
             var pad=Box(controls,x,y,w,height,"00000000");pad.name=name;
             Bind(pad,EventTriggerType.PointerDown,e=>held(true));
             Bind(pad,EventTriggerType.PointerUp,e=>held(false));
+            return pad;
         }
-        // How far the wheel turns each way, and how high its hub stands in the driver's view.
-        float Lock=>port.Cockpit?TownWorld.CabinLock:FullLock;
+        // How high the hub of the wheel stands in the driver's view.
         float HubUp=>375+(h-1280)*(h>1280?.5f:.7f);
         void DrawDriving()
         {
-            // Wheel. The finger holds the rim wherever it lands and carries it round.
-            bool cabin=port.Cockpit;
-            wheelArt=needle=null;
-            if(cabin){
-                // Here the wheel is for the eye and the horn.
-                grip=Box(controls,0,0,470,470,"00000000");
-            }else{
-                const float size=306;float wx=12,wy=h-322;
-                Circle(controls,wx-6,wy-2,size+12,"0a123248");
-                wheelArt=DrivePart(controls,WheelCell,wx,wy,size,size);Pivot(wheelArt,.5f,.5f);
-                grip=Box(controls,wx-8,wy-14,size+22,size+22,"00000000");
+            hub=needle=null;
+            if(port.Cockpit)hub=Hold("Horn",0,0,144,144,v=>honking=v);
+            else{
+                DrawDial(6,h-402);
+                DrivePart(controls,HornCell,216,h-338,96,96);Outlined(Label(controls,"HORN",206,h-245,116,30,23,White));
+                Hold("Horn",200,h-346,128,136,v=>honking=v);
             }
-            grip.name="Wheel";
-            Vector2 From(PointerEventData e){
-                RectTransformUtility.ScreenPointToLocalPointInRectangle(grip,e.position,null,out var at);
-                return at-grip.rect.center;
+            // Side by side for the thumb that steers, one above the other for the thumb that drives.
+            const float size=156,edge=16,step=170,rise=192,split=edge+step-7;
+            float low=h-209,right=720-edge-size,seam=h-212;
+            Vector2 At(Vector2 p){RectTransformUtility.ScreenPointToLocalPointInRectangle(controls,p,null,out var at);return new Vector2(at.x-controls.rect.xMin,controls.rect.yMax-at.y);}
+            RectTransform Arrow(Pair pair,string name,Rect cell,float x,float y,Rect touch){
+                var art=DrivePart(controls,cell,x,y,size,size);Pivot(art,.5f,.5f);
+                Outlined(Label(controls,name.ToUpperInvariant(),x,y+158,size,32,24,White));
+                var pad=Box(controls,touch.x,touch.y,touch.width,touch.height,"00000000");pad.name=name;
+                Bind(pad,EventTriggerType.PointerDown,e=>pair.Touch(e,true));
+                Bind(pad,EventTriggerType.Drag,e=>pair.Touch(e,false));
+                Bind(pad,EventTriggerType.PointerUp,pair.Lift);
+                return art;
             }
-            float Clock(Vector2 v)=>Mathf.Atan2(v.x,v.y)*Mathf.Rad2Deg;
-            Bind(grip,EventTriggerType.PointerDown,e=>{
-                var v=From(e);
-                if(v.magnitude<(cabin?66:50)){honking=true;wheelPointer=e.pointerId;lastTouch=float.NaN;return;}
-                if(cabin)return;
-                wheelPointer=e.pointerId;lastTouch=Clock(v);
-            });
-            Bind(grip,EventTriggerType.Drag,e=>{
-                if(e.pointerId!=wheelPointer||honking)return;
-                var v=From(e);if(v.magnitude<34)return;
-                float now=Clock(v);
-                wheelTurn=Mathf.Clamp(wheelTurn+Mathf.DeltaAngle(lastTouch,now),-Lock,Lock);lastTouch=now;
-            });
-            Bind(grip,EventTriggerType.PointerUp,e=>{if(e.pointerId==wheelPointer){wheelPointer=int.MinValue;honking=false;}});
-            leftArt=rightArt=null;
-            if(cabin)DrawArrows();
-
-            // Lever: forward or back, one tap.
-            float gx=cabin?597:323,gy=h-(cabin?Mathf.Max(490,HubUp+115):214);
-            DrivePart(controls,GateCell,gx,gy,94,169);
-            Label(controls,"D",gx,gy+20,94,50,32,"7f90ae");Label(controls,"R",gx,gy+99,94,50,32,"7f90ae");
-            knob=DrivePart(controls,KnobCell,gx+10,gy+8,74,74);knobTop=knob.anchoredPosition.y;
-            gearText=Label(knob,"D",0,-1,74,74,38,White);
-            var lever=Box(controls,gx-3,gy-6,100,181,"00000000");Tap(lever,"Gear",()=>backing=!backing);
-
-            // Pedals sink towards their hinge at the bottom.
-            brakeArt=DrivePart(controls,BrakeCell,427,h-215,145,163);Pivot(brakeArt,.5f,0);
-            gasArt=DrivePart(controls,GasCell,582,h-301,124,248);Pivot(gasArt,.5f,0);
-            Outlined(Label(controls,"BRAKE",427,h-51,145,32,24,White));Outlined(Label(controls,"GAS",582,h-51,124,32,24,White));
-            Hold("BRAKE",brakeArt,420,h-226,157,226,v=>braking=v);
-            Hold("GAS",gasArt,578,h-314,142,314,v=>gas=v);
-
-            // Speedometer.
-            if(!cabin)DrawDial();
+            steer.Side=p=>At(p).x<split?-1:1;pedal.Side=p=>At(p).y>seam?-1:1;
+            steer.less=Arrow(steer,"Left",LeftCell,edge,low,new Rect(0,h-240,split,240));
+            steer.more=Arrow(steer,"Right",RightCell,edge+step,low,new Rect(split,h-240,step+14,240));
+            pedal.less=Arrow(pedal,"Down",DownCell,right,low,new Rect(right-36,seam,720-right+36,212));
+            pedal.more=Arrow(pedal,"Up",UpCell,right,low-rise,new Rect(right-36,seam-216,720-right+36,216));
 
             // Out of the car, and back on its wheels.
             leaveArt=DrivePart(controls,LeaveCell,602,124,96,96);Tap(Box(controls,592,118,116,134,"00000000"),"Exit",Ride);
             Outlined(Label(controls,"EXIT",592,216,116,30,23,White));
-            DrivePart(controls,RightCell,614,258,72,72);Tap(Box(controls,600,252,100,110,"00000000"),"Tow",()=>{ResetInput();port.Tow();});
+            DrivePart(controls,ResetCell,614,258,72,72);Tap(Box(controls,600,252,100,110,"00000000"),"Tow",()=>{ResetInput();port.Tow();});
             Outlined(Label(controls,"RESET",600,327,100,26,19,White));
-        }
-        // Side by side for one thumb, which may slide from one to the other.
-        void DrawArrows()
-        {
-            const float size=156,edge=16,step=170;
-            void Aim(PointerEventData e,bool down){
-                RectTransformUtility.ScreenPointToLocalPointInRectangle(controls,e.position,null,out var at);
-                int i=thumbs.FindIndex(t=>t.finger==e.pointerId);
-                if(i<0&&down){thumbs.Add(default);i=thumbs.Count-1;}
-                if(i>=0)thumbs[i]=(e.pointerId,at.x-controls.rect.xMin<edge+step-7?-1:1);
-                arrow=thumbs.Count>0?thumbs[^1].way:0;
-            }
-            RectTransform Arrow(string name,float x,bool turned){
-                var art=DrivePart(controls,ArrowCell,x,h-209,size,size);
-                if(turned){var img=art.GetComponent<RawImage>();var uv=img.uvRect;img.uvRect=new Rect(uv.xMax,uv.y,-uv.width,uv.height);}
-                Outlined(Label(controls,name.ToUpperInvariant(),x,h-51,size,32,24,White));
-                var pad=Box(controls,x-(turned?7:edge),h-240,step+(turned?14:2),240,"00000000");pad.name=name;
-                Bind(pad,EventTriggerType.PointerDown,e=>Aim(e,true));
-                Bind(pad,EventTriggerType.Drag,e=>Aim(e,false));
-                Bind(pad,EventTriggerType.PointerUp,e=>{thumbs.RemoveAll(t=>t.finger==e.pointerId);Aim(e,false);});
-                return art;
-            }
-            leftArt=Arrow("Left",edge,false);rightArt=Arrow("Right",edge+step,true);
         }
         // The longer an arrow is held, the faster the wheel turns, so a short touch moves the car only
         // a little to the side. When he lets go the wheel comes back and the car runs along the street.
         void SteerByArrows(float dt)
         {
-            float ask=Mathf.Abs(keySteer)>.01f?keySteer:arrow;
+            float ask=Mathf.Abs(keySteer)>.01f?keySteer:steer.Way;
             askedFor=ask*asked>0?askedFor+dt:0;asked=ask;
             bool back=ask==0||ask*wheelTurn<0;
-            wheelTurn=Mathf.MoveTowards(wheelTurn,(ask==0?port.Straighten:ask)*Lock,dt*Lock*(back?5:1.6f+5*askedFor));
-            Sink(leftArt,ask<0,dt);Sink(rightArt,ask>0,dt);
+            wheelTurn=Mathf.MoveTowards(wheelTurn,ask==0?port.Straighten:ask,dt*(back?5:1.6f+5*askedFor));
+            Sink(steer.less,ask<0,dt);Sink(steer.more,ask>0,dt);
         }
-        void DrawDial()
+        // UP drives on. DOWN brakes, and once the car has stood for a moment it backs up: there is no gear to change.
+        // Pressed while the car stands it backs up at once. Where a mission wants him to stop, DOWN only holds the car.
+        void GoByArrows(float key,float dt)
         {
-            float dx=531,dy=h-500,ds=176;
+            const float Breath=.5f;
+            float ask=key!=0?key:pedal.Way,roll=port.Roll;
+            stood=ask>=0||roll>.4f?0:roll<-.4f||wanted>=0?Breath:stood+dt;wanted=ask;
+            if(job>=0&&settle>0)stood=Mathf.Min(stood,-.2f);
+            bool brake=ask<0&&stood<Breath;
+            port.Move=new Vector2(wheelTurn,brake?0:ask);
+            port.Brake=brake||Keys.Held(KeyCode.Space);
+            Sink(pedal.less,ask<0||port.Brake,dt);Sink(pedal.more,ask>0,dt);
+        }
+        void DrawDial(float dx,float dy)
+        {
+            const float ds=176;
             DrivePart(controls,DialCell,dx,dy,ds,ds);
             for(int k=0;k<5;k++){
                 float a=(-130+65*k)*Mathf.Deg2Rad;
@@ -150,19 +141,12 @@ namespace VirtualCity
         }
         void RefreshDriving(float dt)
         {
-            if(leftArt)SteerByArrows(dt);
-            else if(wheelPointer==int.MinValue||honking)
-                wheelTurn=Mathf.MoveTowards(wheelTurn,Mathf.Abs(keySteer)>.01f?keySteer*Lock:0,dt*Lock*3.8f);
-            if(wheelArt)wheelArt.localRotation=Quaternion.Euler(0,0,-wheelTurn);
-            else{
-                var full=Full;var hub=port.HubView;
-                grip.anchoredPosition=new Vector2(full.x+hub.x*full.width,-full.y-(1-hub.y)*full.height);
+            SteerByArrows(dt);
+            if(hub){
+                var full=Full;var at=port.HubView;
+                hub.anchoredPosition=new Vector2(full.x+at.x*full.width,-full.y-(1-at.y)*full.height);
             }
             port.Horn(honking||Keys.Held(KeyCode.H));
-            float to=backing?gateLow:0;
-            knob.anchoredPosition=new Vector2(knob.anchoredPosition.x,Mathf.MoveTowards(knob.anchoredPosition.y,knobTop-to,dt*700));
-            gearText.text=backing?"R":"D";
-            Sink(gasArt,port.Move.y!=0,dt);Sink(brakeArt,port.Brake,dt);
             float speed=port.Kph;
             leaveArt.GetComponent<RawImage>().color=new Color(1,1,1,speed>3?.45f:1);
             if(!needle)return;
@@ -172,14 +156,11 @@ namespace VirtualCity
         }
         // White words that stay readable over sand.
         static void Outlined(Text t){var o=t.gameObject.AddComponent<Outline>();o.effectColor=new Color(.03f,.05f,.1f,.85f);o.effectDistance=new Vector2(1.7f,-1.7f);}
-        const float gateLow=79;
-        float keySteer;
-        static void Sink(RectTransform pedal,bool down,float dt)
+        static void Sink(RectTransform arrow,bool down,float dt)
         {
-            var goal=down?new Vector3(.96f,.90f,1):Vector3.one;
-            pedal.localScale=Vector3.MoveTowards(pedal.localScale,goal,dt*1.4f);
-            float k=Mathf.InverseLerp(1,.90f,pedal.localScale.y);
-            pedal.GetComponent<RawImage>().color=Color.Lerp(Color.white,new Color(.66f,.72f,.84f),k);
+            float k=Mathf.MoveTowards(Mathf.InverseLerp(1,.92f,arrow.localScale.x),down?1:0,dt*14);
+            arrow.localScale=Vector3.one*Mathf.Lerp(1,.92f,k);
+            arrow.GetComponent<RawImage>().color=Color.Lerp(Color.white,new Color(.66f,.72f,.84f),k);
         }
     }
 }

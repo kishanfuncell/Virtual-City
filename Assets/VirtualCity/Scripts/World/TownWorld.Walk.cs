@@ -24,11 +24,12 @@ namespace VirtualCity
             if(Talking>=0)hosts[Talking].root.gameObject.SetActive(true);
             Talking=Speaker=-1;Framing=Shot.Host;
         }
+        const float WalkSpeed=1.72f,RunSpeed=4.7f;      // what the two clips were made for
         void Walk(float dt)
         {
             var t=walker.transform;
             var d=Quaternion.Euler(0,Yaw,0)*new Vector3(Move.x,0,Move.y);
-            float speed=Sprint?4.7f:1.72f;
+            float speed=Sprint?RunSpeed:WalkSpeed;
             if(walker.isGrounded)vertical=-2;
             vertical=Mathf.Max(-20,vertical-18*dt);
             var start=t.position;
@@ -37,20 +38,23 @@ namespace VirtualCity
             bool moving=delta.magnitude>dt*.1f && Move.sqrMagnitude>.01f;
             if(moving)t.rotation=Quaternion.RotateTowards(t.rotation,Quaternion.LookRotation(d),dt*630);
             if(FirstPerson){Footfalls(dt,moving?delta.magnitude:0,Sprint);return;}
-            jack.clip=moving?(Sprint && clips.run?clips.run:playerRole.walk):playerRole.idle;
-            jack.stepRate=moving?Mathf.Clamp(delta.magnitude/(dt*speed),.55f,1.22f):1;
+            Stride(moving?(Sprint && clips.run?clips.run:playerRole.walk):playerRole.idle,moving?Mathf.Clamp(delta.magnitude/(dt*speed),.55f,1.22f):1,dt);
+            Footfalls(dt,moving?delta.magnitude:0,Sprint && clips.run);
+        }
+        // The next pose of a clip at any rate, grown out of the last one.
+        void Stride(AnimationClip clip,float rate,float dt)
+        {
             for(int i=0;i<bones.Count;i++){
                 oldPositions[i]=bones[i].localPosition;
                 oldRotations[i]=bones[i].localRotation;
             }
-            jack.phase+=dt*(jack.stepRate-1);jack.stepRate=1;
+            jack.clip=clip;jack.phase+=dt*(rate-1);jack.stepRate=1;
             Sample(jack);
             float blendTime=1-Mathf.Exp(-dt*25);
             for(int i=0;i<bones.Count;i++){
                 bones[i].localPosition=Vector3.Lerp(oldPositions[i],bones[i].localPosition,blendTime);
                 bones[i].localRotation=Quaternion.Slerp(oldRotations[i],bones[i].localRotation,blendTime);
             }
-            Footfalls(dt,moving?delta.magnitude:0,Sprint && clips.run);
         }
         // Jack in a conversation: hands while he speaks, at ease when he has finished.
         void Answer(float dt)
@@ -144,7 +148,7 @@ namespace VirtualCity
             Glance(dt);Look=Vector2.zero;
             if(prey!=null)Halt(dt);
             if(Serving){Move=Vector2.zero;Brake=true;}
-            atWheel=Mathf.MoveTowards(atWheel,Driving && !InTransit?1:0,dt*2.1f);
+            atWheel=Mathf.MoveTowards(atWheel,Driving && !InTransit?1:0,dt*2.1f*Quick);
             if(InTransit)Transfer(dt);
             else if(!Driving && Talking<0)Walk(dt);
             // Transfer can finish this tick. Use the new camera mode before rendering
@@ -188,7 +192,7 @@ namespace VirtualCity
             }
             MotorSound(dt);Fit(dt);
             Tracking();
-            if(InTransit){ridden=null;DoorCamera(dt);}
+            if(InTransit){ridden=null;DoorCamera(dt*Quick);}
             else{
                 if(Driving){SeatedPose(driven,0);Sway(dt);}
                 if(Serving)FareCamera();else FollowPort(dt);

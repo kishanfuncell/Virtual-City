@@ -46,6 +46,7 @@ namespace VirtualCity
         // Which way Jack, or his car, is pointing: degrees clockwise from north.
         internal float Facing=>(Driving?driven.body.transform:walker.transform).eulerAngles.y;
         internal float Kph=>Driving?driven.body.linearVelocity.magnitude*3.6f:0;
+        internal float Roll=>Driving?Vector3.Dot(driven.body.linearVelocity,driven.body.transform.forward):0;     // metres a second, below zero backwards
         internal int Grounded=>Driving?driven.contacts:0;
         internal Vector2 Move,Look;
         internal bool Sprint,Brake;
@@ -89,10 +90,13 @@ namespace VirtualCity
             view.clearFlags=CameraClearFlags.SolidColor;view.backgroundColor=Haze;
             view.allowHDR=false;view.depth=-68;
             var dome=GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            dome.name="Sea sky";dome.layer=Layer;dome.GetComponent<Collider>().enabled=false;
+            // Its collider by its full name: otherwise a phone build strips that class out, and the town does not open.
+            dome.name="Sea sky";dome.layer=Layer;dome.GetComponent<SphereCollider>().enabled=false;
             sky=dome.transform;sky.SetParent(transform,false);sky.localScale=Vector3.one*820;
             skyMaterial=new Material(Resources.Load<Shader>("VirtualCity/HarbourSky"));
-            dome.GetComponent<MeshRenderer>().sharedMaterial=skyMaterial;
+            // Without a property block the batcher of the render pipeline leaves the dome out in a build: no sky on a phone.
+            var paper=dome.GetComponent<MeshRenderer>();var own=new MaterialPropertyBlock();own.SetFloat("_Own",1);
+            paper.sharedMaterial=skyMaterial;paper.SetPropertyBlock(own);
             ResizePort(ratio);
             Physics.SyncTransforms();
             Pitch=11;
@@ -110,6 +114,15 @@ namespace VirtualCity
             var t=driven.body.transform;var to=(t.forward-t.up*.055f).normalized;
             Shader.SetGlobalVector(Beam,t.position+t.forward*1.9f+t.up*.62f);
             Shader.SetGlobalVector(BeamTo,new Vector4(to.x,to.y,to.z,1));
+        }
+        // Low and medium quality give a vertex two bones. A sleeve is up to 3 cm off its place then and the arm comes
+        // through it, so the towns have four, whatever the level is or becomes.
+        SkinWeights thrift;int thriftLevel;
+        void Dress()
+        {
+            if(QualitySettings.skinWeights>=SkinWeights.FourBones)return;
+            thrift=QualitySettings.skinWeights;thriftLevel=QualitySettings.GetQualityLevel();
+            QualitySettings.skinWeights=SkinWeights.FourBones;
         }
         internal void ResizePort(float ratio)
         {
@@ -201,6 +214,7 @@ namespace VirtualCity
         {
             tidied-=dt;if(tidied>0)return;
             tidied=.3f;
+            Dress();
             var eye=view.transform.position;
             foreach(var r in clutter)r.enabled=(r.transform.position-eye).sqrMagnitude<48*48;
         }

@@ -71,7 +71,9 @@ namespace VirtualCity
                     ?Quaternion.Inverse(Reflect(opposite))*own:Quaternion.identity;
             }
             f.rig.localPosition=Vector3.zero;
-            clips.carExit.SampleAnimation(f.rig.gameObject,0);
+            // That clip is a man's. A woman has one bone less in her back, so it does not know her arms and head.
+            if(!b.chest)f.pose.Under(Resources.Load<TownActor>(TownActor.Key(f.id)).idle);
+            f.pose.At(clips.carExit,0);
             var ahead=f.root.InverseTransformDirection((b.left.position+b.right.position)*.5f-f.hips.position);
             ahead.y=0;
             b.alignment=Quaternion.Inverse(Quaternion.LookRotation(ahead));
@@ -84,7 +86,7 @@ namespace VirtualCity
             var r=b.f.root;var joints=b.joints;
             r.localScale=Vector3.one;
             b.f.rig.localPosition=Vector3.zero;
-            clips.carExit.SampleAnimation(b.f.rig.gameObject,phase*(clips.carExit.length-.002f));
+            b.f.pose.At(clips.carExit,phase*(clips.carExit.length-.002f));
             var back=Quaternion.Inverse(r.rotation);
             for(int i=0;i<joints.Length;i++){
                 var p=r.InverseTransformPoint(joints[i].position);p.x=-p.x;
